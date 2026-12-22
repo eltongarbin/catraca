@@ -1,0 +1,449 @@
+docs/features/F04-partner-api/plan.md
+  s_b371ce0d7221aa::t_f2a08dab44390c 1-25
+docs/evaluations/F05-operations-2026-12-22-1aee91c21fbe.md
+  s_4b03d542a535b0::t_4ccff790d66ff4 1-40
+scripts/migrate.ts
+  s_b371ce0d7221aa::t_4cdbae604b34aa 1-50
+src/app/api/auth/logout/route.ts
+  s_b371ce0d7221aa::t_316e19bfb359ce 1,4-20
+  s_c07121fcead4ac::t_d98f6e21a10e22 2-3
+docker-compose.yml
+  s_f766a625151296::t_88cbe0e0a03e47 36,42-43
+  s_f766a625151296::t_3d5c7e38cedceb 55-56
+  s_c07121fcead4ac::t_2ba95e94b068c7 72-74
+  s_f766a625151296::t_8c2f90fb2aefa5 18-26
+  s_b371ce0d7221aa::t_80bc608e32cd38 1-17,27-33,35,37-41,44-54,57-71,75-89
+  s_7d4ffd7162db12::t_f7a130a4ec4899 34
+README.md
+  s_b371ce0d7221aa::t_16b0bb08f63803 1-2,4,6,10,15-16,23,26,28,32,37-42,44,46-50,52,54,56-58,62-67,69-70,77,79,81,85,87,89,131
+  s_b76723acbdebef::t_f14ae41b030f65 3,5,7-9,11-14,17-22,24-25,27,29-31,33-36,43,45,51,53,55,68,71-76,78,80,82-84,86,88,90-98,100-112,114-130,132
+  s_b371ce0d7221aa::t_4f063c5df0562a 59-61
+  s_b76723acbdebef::t_8d6708df027d66 99
+  s_b76723acbdebef::t_67030b1eee25dc 113
+src/modules/auth/auth.service.ts
+  s_c07121fcead4ac::t_ab07c6726dc588 2-4,10
+  s_b371ce0d7221aa::t_04c0154f98f272 1,5-9,11-141
+src/app/events/[eventId]/page.tsx
+  s_b371ce0d7221aa::t_81bb5f1cc3e8b3 1-14,16-25,30-150
+  s_b371ce0d7221aa::t_bc0023c63db4c9 26-29
+  s_c07121fcead4ac::t_1261fb4450b3d7 15
+docs/evaluations/F03-ticketing-2026-12-22-1f54a5c21807.md
+  s_4b03d542a535b0::t_4eccc2d91fe184 1-42
+src/app/layout.tsx
+  s_b371ce0d7221aa::t_3f2ee7d08a4c66 1-2,4-26
+  s_c07121fcead4ac::t_da148c87071f6f 3
+docs/features/F03-ticketing/plan.md
+  s_d088dcbfc6a131::t_fb0377fa023c48 11
+  s_b371ce0d7221aa::t_dd059712ba2dc5 1-10,12-28
+src/modules/auth/validation.ts
+  s_b371ce0d7221aa::t_489618d2d91b1c 1,3-13
+  s_c07121fcead4ac::t_403fe8fabc3edd 2
+src/app/api/partner/tickets/[ticketId]/route.ts
+  s_b371ce0d7221aa::t_bae625e6364547 1,5-20
+  s_c07121fcead4ac::t_bfe6078ab93b93 2-4
+src/lib/db.ts
+  s_b371ce0d7221aa::t_3f2b62a6694fb0 1-34
+tests/unit/auth-security.test.ts
+  s_4b03d542a535b0::t_a228a1d3a1195e 35-36,41-46,53-54,57-62
+  s_b371ce0d7221aa::t_ca9d7fc7db46b0 1,3-34,65-73
+  s_7d4ffd7162db12::t_26f820fd158c20 2
+  s_4b03d542a535b0::t_d48fe644e3ee95 52,55-56
+  s_7d4ffd7162db12::t_ed8cf53ef28328 37-40,47-51,63-64
+src/modules/auth/security.ts
+  s_b371ce0d7221aa::t_ebd926f0dd1acb 1-63
+src/modules/tickets/validation.ts
+  s_b371ce0d7221aa::t_9848c4ba50eab7 1,3-10
+  s_c07121fcead4ac::t_35f06ab1da2612 2
+tests/helpers/test-fixtures.ts
+  s_c07121fcead4ac::t_4ed096a1f4d029 79-81
+  s_d088dcbfc6a131::t_5c652ac31a678f 28
+  s_d088dcbfc6a131::t_d65b8e963660c1 78
+  s_c07121fcead4ac::t_dedb7850232b58 29
+  s_c07121fcead4ac::t_e06736855e0865 1-27,30-77,82-146
+src/modules/tickets/purchase.service.ts
+  s_b371ce0d7221aa::t_3c9e041c825343 1-2,7-126
+  s_c07121fcead4ac::t_9f6ca4c45b2931 3-6
+db/migrations/001_initial.sql
+  s_b371ce0d7221aa::t_0860f265382c66 1-50,52-82
+  s_b371ce0d7221aa::t_0ed58332e7d730 51
+docs/features/F01-identity/plan.md
+  s_b371ce0d7221aa::t_5bc162db5dc5e3 1-30
+.dockerignore
+  s_b371ce0d7221aa::t_b924bc586d396e 1-9
+src/modules/tickets/cancellation.service.ts
+  s_c07121fcead4ac::t_c0edb35e0ec7af 2
+  s_b371ce0d7221aa::t_54e28d3f24a9d0 1,3-67
+next.config.ts
+  s_b371ce0d7221aa::t_6daa05812de367 1-8
+src/modules/events/events.service.ts
+  s_b371ce0d7221aa::t_875276c92ac6a5 11
+  s_b371ce0d7221aa::t_ccf8ea9b3fc259 129-171
+  s_c07121fcead4ac::t_5b010e68a90edc 113-124
+  s_b371ce0d7221aa::t_f043fc654e4897 205-228
+  s_b371ce0d7221aa::t_fa8ee58cb34e17 6,8-10,12-112,125-128,172-204
+  s_b371ce0d7221aa::t_0b51ba4fc355c5 1
+  s_c07121fcead4ac::t_91455b92a21e44 2-5,7
+src/app/my-tickets/page.tsx
+  s_b371ce0d7221aa::t_ba3f6260f94b89 1-15,18-78,80-95
+  s_c07121fcead4ac::t_b5c746a641bb89 16-17
+  s_b371ce0d7221aa::t_438337fd706f8a 79
+scripts/verify-evaluations.ts
+  s_4b03d542a535b0::t_a99c6d236b5e6d 2
+  s_7d4ffd7162db12::t_50c44774bacf93 301-304
+  s_7d4ffd7162db12::t_1322b484cec6e3 1,3-21,24-26,160-161,166-171,173-175,177-184,188-243,245-271,273-300
+  s_7d4ffd7162db12::t_1be3bfe5d71355 162-165,172,176
+  s_4b03d542a535b0::t_ef839a8851a35b 272
+  s_4b03d542a535b0::t_975223d2f1ff03 22-23,27-159
+  s_7d4ffd7162db12::t_acdbf9e7de1935 244
+  s_7d4ffd7162db12::t_c64abb5ec74c02 185-187
+docs/evaluations/F04-partner-api-2026-12-22-74809f008640.md
+  s_4b03d542a535b0::t_f1d4f9464dd640 1-42
+docs/features/F04-partner-api/contract.md
+  s_d088dcbfc6a131::t_3fc7704bd1ba3a 11
+  s_b371ce0d7221aa::t_336e12f672f324 1-10,12-23
+eslint.config.mjs
+  s_b371ce0d7221aa::t_c4cd26f24354df 1-9
+src/app/page.tsx
+  s_c07121fcead4ac::t_16ec80409c41d3 5
+  s_b371ce0d7221aa::t_03802840badaf2 1-4,6-78,80-102
+  s_b371ce0d7221aa::t_d1965107f7087e 79
+docs/features/F01-identity/contract.md
+  s_b371ce0d7221aa::t_861ed58e551972 1-27
+src/lib/domain.ts
+  s_b371ce0d7221aa::t_090024a213a6b3 1-25,27-53
+  s_b371ce0d7221aa::t_212db5f0500ed8 26
+docs/features/F03-ticketing/contract.md
+  s_b371ce0d7221aa::t_e9090b46826b4d 1-12,14-21
+  s_4b03d542a535b0::t_bcda50eee5e353 13
+src/app/register/page.tsx
+  s_b371ce0d7221aa::t_5d96677a0f2a1c 19
+  s_c07121fcead4ac::t_299b21b03b6f28 6
+  s_b371ce0d7221aa::t_15cc5833098d25 1-5,7-18,20-29,31-76
+  s_ea4c5cbde645ec::t_51fba36b32b495 30
+src/modules/operations/operations.service.ts
+  s_b371ce0d7221aa::t_28798ca1abaa61 86-94
+  s_b371ce0d7221aa::t_ee71ed28491fc3 1
+  s_b371ce0d7221aa::t_664aa9a9230a7a 5-47,60-85,95-177
+  s_c07121fcead4ac::t_2716db7ce8be9e 2-4
+  s_b371ce0d7221aa::t_d0752521297078 48-59
+.gitignore
+  s_b371ce0d7221aa::t_307479f2967cbf 1-10
+tests/integration/platform.test.ts
+  s_d088dcbfc6a131::t_50fc19119ba34a 9-16
+  s_d088dcbfc6a131::t_22139bf8b475a1 852-861,866-890
+  s_4b03d542a535b0::t_5e80c38f36caab 833-835
+  s_d088dcbfc6a131::t_657878f49c083b 808,810-811
+  s_4b03d542a535b0::t_363ddef33df18b 989-1033,1071-1101
+  s_4b03d542a535b0::t_75966d353fb79e 701-725
+  s_4b03d542a535b0::t_56a35811a45235 28-31
+  s_4b03d542a535b0::t_359a2a9981795a 453-474,482-561
+  s_d088dcbfc6a131::t_02d057b22b8800 2,5
+  s_c07121fcead4ac::t_efb8814ed78e66 321
+  s_d088dcbfc6a131::t_5ee9ffc954282e 132
+  s_d088dcbfc6a131::t_238bd1bdc02795 134
+  s_4b03d542a535b0::t_c0974a69184673 1034-1070
+  s_4b03d542a535b0::t_191d92879dd9f0 746-757
+  s_d088dcbfc6a131::t_39d0c7fdcb481e 136
+  s_4b03d542a535b0::t_e9e1a56ab71e2c 906-942
+  s_4b03d542a535b0::t_d70598babe2e89 17
+  s_d088dcbfc6a131::t_956fe4020d3128 862-865
+  s_c07121fcead4ac::t_836bcb90c4c555 66
+  s_d088dcbfc6a131::t_0d504788f46a92 792-796
+  s_d088dcbfc6a131::t_a834dd299731c1 1121
+  s_d088dcbfc6a131::t_1ce90d83efef8d 21
+  s_d088dcbfc6a131::t_23d25f14efb25c 323-335
+  s_d088dcbfc6a131::t_c4ac872476ef13 50,54
+  s_d088dcbfc6a131::t_cb65a54643ace4 74,79,81-92,95-101
+  s_d088dcbfc6a131::t_18f6bbd96f1962 103-131,137-146,148-209,211-306
+  s_c07121fcead4ac::t_905aa791ae7614 1,4,6-8,18-20,22-26,32,43-49,51-53,55-65,67-73,75-78,80,102,307-320,322,336-452,562-656
+  s_d088dcbfc6a131::t_bae552e32cc7bc 133
+  s_d088dcbfc6a131::t_26c5ee00ef6d46 147
+  s_d088dcbfc6a131::t_99503a5c02fa8a 657-700,726-745,758-791,797-807,809,812-813,815,826-832,836-851,891-905,943,961-988,1102-1120,1122-1128,1130,1133-1153,1174-1192,1195-1311
+  s_4b03d542a535b0::t_853f62426b7365 814,816-825
+  s_d088dcbfc6a131::t_2ecf817e943015 1129,1131-1132
+  s_d088dcbfc6a131::t_ce6cc14990631e 3,27,33-42
+  s_d088dcbfc6a131::t_73faa9a0c60ef7 1193-1194
+  s_d088dcbfc6a131::t_be176a9fdf939d 93-94
+  s_d088dcbfc6a131::t_0f11989da7acfd 1154-1173
+  s_d088dcbfc6a131::t_f9bbeceb9fdf86 135
+  s_d088dcbfc6a131::t_df9967f9439b76 210
+  s_d088dcbfc6a131::t_9f4fd90d3c3e1c 944-960
+  s_4b03d542a535b0::t_7728b090e4fe2d 475-481
+docs/evaluations/F05-operations-2026-12-22-49c1aa4d5deb.md
+  s_7d4ffd7162db12::t_0e7ef150049146 1-24
+src/app/api/auth/register/route.ts
+  s_b371ce0d7221aa::t_1afad410846da6 1,3-6,9-34
+  s_c07121fcead4ac::t_26e917b8a06c1b 2,7-8
+docs/features/F05-operations/spec.md
+  s_b371ce0d7221aa::t_9779ebfa5f4cf2 1-20
+docs/PRD.md
+  s_d088dcbfc6a131::t_8d121031d2e139 62-73,75-76
+  s_b371ce0d7221aa::t_a1435a2a901fbf 1-61,77,80-82
+  s_d088dcbfc6a131::t_623c83c412a1b2 74
+  s_d088dcbfc6a131::t_08dcf044fb7e8e 78-79
+docs/features/F01-identity/spec.md
+  s_b371ce0d7221aa::t_1c5b6f3cf4287f 1-33
+src/app/api/me/tickets/route.ts
+  s_b371ce0d7221aa::t_8bb23ac25eec8a 1,5-14
+  s_c07121fcead4ac::t_a1fb561f45d196 2-4
+package.json
+  s_7d4ffd7162db12::t_022ba4d96a13bc 21-22
+  s_b371ce0d7221aa::t_638cb6f6c289c1 1-20,23-42
+docs/features/F03-ticketing/spec.md
+  s_b371ce0d7221aa::t_639d91c8c080f4 1-24
+src/app/manage/[eventId]/page.tsx
+  s_c07121fcead4ac::t_7bf997c6817569 6
+  s_b371ce0d7221aa::t_f3fba7b13b51c9 258-263
+  s_b371ce0d7221aa::t_e043ff6090e452 31-34
+  s_b371ce0d7221aa::t_3ab55f83fbf3dd 12
+  s_b371ce0d7221aa::t_91545a546955df 1-5,7-11,13-20,22-30,35-257,264-290
+  s_c07121fcead4ac::t_de9cb8a6680536 21
+src/app/api/organizer/events/[eventId]/route.ts
+  s_c07121fcead4ac::t_6a075954776b00 2-5
+  s_b371ce0d7221aa::t_edbcef3756febf 1,6-37
+src/app/globals.css
+  s_b371ce0d7221aa::t_654bf0e0369f8f 30
+  s_b371ce0d7221aa::t_6c04f49fd585b1 205,240
+  s_b371ce0d7221aa::t_29622773b9a0f5 1-29,31-57,59-61,63-72,74-77,79-80,82-93,95-100,102-143,145-146,148-153,155-178,180-182,184-193,196-202,206-217,219-233,235-239,241-244,246-336
+  s_b371ce0d7221aa::t_a521cee97fb661 58,62,73,78,81,94,101,144,147,154,179,183,194-195,203-204,218,234,245
+docs/features/F05-operations/plan.md
+  s_b371ce0d7221aa::t_c4953521a76845 1-26
+src/app/api/organizer/events/route.ts
+  s_b371ce0d7221aa::t_f1459f4a871aac 1,6-32
+  s_c07121fcead4ac::t_6c73f6eb25af91 2-5
+tsconfig.json
+  s_b371ce0d7221aa::t_e237b3494abbe7 1-21
+src/app/login/page.tsx
+  s_b371ce0d7221aa::t_76ad5e27c6dd08 1-5,7-67
+  s_c07121fcead4ac::t_4b80853496dc8e 6
+scripts/seed.ts
+  s_4b03d542a535b0::t_8c3669401f2353 26
+  s_b371ce0d7221aa::t_11b35c6cffeb78 1,3-25,28-63
+  s_7d4ffd7162db12::t_6059b2dd2bfed3 27
+  s_b371ce0d7221aa::t_3fc0767ac1f515 2
+src/app/api/partner/events/route.ts
+  s_b371ce0d7221aa::t_84ce045db4a03d 1,5-14
+  s_c07121fcead4ac::t_85776e21a0bac2 2-4
+src/app/api/organizer/events/[eventId]/publish/route.ts
+  s_c07121fcead4ac::t_f4ec7fb62cdef3 2-4
+  s_b371ce0d7221aa::t_3bb28ed5e50353 1,5-18
+src/lib/validation.ts
+  s_b371ce0d7221aa::t_9e317a1a3532a0 1-11
+Dockerfile
+  s_b371ce0d7221aa::t_93da3e40c5ed77 1-5,16-34,36-39
+  s_c07121fcead4ac::t_5f39e66837cfd2 6-15
+  s_b371ce0d7221aa::t_90e660b44322d5 35
+src/app/api/auth/me/route.ts
+  s_c07121fcead4ac::t_3c46547ae0eab1 2-3
+  s_b371ce0d7221aa::t_a149b63eb8295f 1,4-13
+src/app/api/partner/events/[eventId]/purchases/route.ts
+  s_b371ce0d7221aa::t_3049b7417a9620 1,6-37
+  s_c07121fcead4ac::t_6590fe8e1402f0 2-5
+src/app/api/auth/login/route.ts
+  s_b371ce0d7221aa::t_fa0fdc6df62fa1 1,3-6,9-34
+  s_c07121fcead4ac::t_5bd4eef116f970 2,7-8
+src/app/api/organizer/events/[eventId]/check-in/route.ts
+  s_b371ce0d7221aa::t_b6ed46dca6352f 1-2,6-35
+  s_c07121fcead4ac::t_47bd77148362e6 3-5
+src/app/api/events/route.ts
+  s_b371ce0d7221aa::t_2607fc576e54e5 1,4-11
+  s_c07121fcead4ac::t_8ab5fa13a701e7 2-3
+src/app/components/event-form.tsx
+  s_c07121fcead4ac::t_1302d3bfaef109 4
+  s_b371ce0d7221aa::t_55232bb4fcbcf7 1-3,5-108
+src/app/organizer/page.tsx
+  s_b371ce0d7221aa::t_8c54b0c45a6df0 73
+  s_c07121fcead4ac::t_86f27c862bc751 16
+  s_b371ce0d7221aa::t_d5a2ea79a9e96d 1-15,17-72,74-90
+src/modules/payments/worker.ts
+  s_4b03d542a535b0::t_732c67af9bd75b 4
+  s_b371ce0d7221aa::t_551b268b1783ce 1-3,5-24,28-29,39,42-49,51-54,56-59,61-70,72-75,78,83-116
+  s_4b03d542a535b0::t_1d63e0b7b6103f 25-27,30-38,40-41,50,55,60,71,76-77,79-82
+docs/evaluations/F04-partner-api-2026-12-22-49c1aa4d5deb.md
+  s_7d4ffd7162db12::t_101d99ab1a6936 1-26
+src/app/api/events/[eventId]/purchases/route.ts
+  s_c07121fcead4ac::t_236ca01f11127e 3-6
+  s_b371ce0d7221aa::t_e483fd11b32119 1-2,7-40
+docs/state.md
+  s_7d4ffd7162db12::t_1f744d5479f235 29
+  s_8aa2d7f651e00c::t_97f66f234723a6 41-45
+  s_7d4ffd7162db12::t_2d730549f20b35 22-28,30
+  s_7d4ffd7162db12::t_7808630cb65a06 9,11-12
+  s_d088dcbfc6a131::t_8dedf401f03be5 39
+  s_b371ce0d7221aa::t_2ecf1b5bdd471a 1-2,4-6,21
+  s_4b03d542a535b0::t_fc4854076b2741 72
+  s_7d4ffd7162db12::t_2b59e83dcdcb71 16
+  s_d088dcbfc6a131::t_75db35e3745c1e 31-38
+  s_d088dcbfc6a131::t_0d8827de7fdd45 40
+  s_4b03d542a535b0::t_f288b50f6ead45 63-71,74-75
+  s_7d4ffd7162db12::t_f34646224141eb 3,7-8,10,13-15,17-18,20
+  s_7d4ffd7162db12::t_b92007187ba20b 19
+  s_4b03d542a535b0::t_fcfbd42de53a9b 46-62
+  s_4b03d542a535b0::t_94a5ff7b1df84b 73
+tests/unit/ticketing.test.ts
+  s_b371ce0d7221aa::t_f10e2fc73bf1e2 1-45
+docs/features/F02-events/contract.md
+  s_b371ce0d7221aa::t_d81ae196f22566 1-11,14-18,20-23
+  s_d088dcbfc6a131::t_5a7cf45ab6c7e1 12-13
+  s_4b03d542a535b0::t_491394e8de84d9 19
+src/app/organizer/events/new/page.tsx
+  s_c07121fcead4ac::t_eaa92a061cc02c 5-7
+  s_b371ce0d7221aa::t_12c1cce67b81ac 1-4,8-41
+AGENTS.md
+  s_b76723acbdebef::t_15a63168710687 23-24,30
+  s_b371ce0d7221aa::t_b52b3d4f382300 1-22,25-29,31-39
+tests/e2e/purchase.spec.ts
+  s_c07121fcead4ac::t_07fc7a26ee9dc7 39
+  s_c07121fcead4ac::t_701ebb99a21449 1-8,28-38,40-65
+  s_d088dcbfc6a131::t_72fa2d3016dc52 9-27
+src/modules/tickets/tickets.service.ts
+  s_b371ce0d7221aa::t_dfa19dd92e22d3 1,5-16,31-63,73-74,82-102
+  s_b371ce0d7221aa::t_9b879e4ef8af68 64
+  s_b371ce0d7221aa::t_73eaf540ebeee4 65-72,75-81
+  s_c07121fcead4ac::t_3251562bf56c3a 2-4
+  s_b371ce0d7221aa::t_1995359145a8c8 24-30
+  s_b371ce0d7221aa::t_e0bd5b63d90bb6 17-23
+scripts/acceptance.ts
+  s_c07121fcead4ac::t_7ba26c763b7f92 1-56
+docs/features/F02-events/spec.md
+  s_b371ce0d7221aa::t_14dffbd4942d5e 1-9,11-23
+  s_d088dcbfc6a131::t_aa4bb3bf13f40d 10
+src/app/api/health/route.ts
+  s_b371ce0d7221aa::t_bec412d67cc695 1-12
+src/app/components/shared.tsx
+  s_b371ce0d7221aa::t_c20f652b20de30 1-4,6-58,62-63,65-139,141-143,145-148,150-219
+  s_b371ce0d7221aa::t_b321c596a86a12 5
+  s_b371ce0d7221aa::t_31e0b7f2660fe6 140
+  s_b371ce0d7221aa::t_39083ca5242d84 59-61,64
+  s_b371ce0d7221aa::t_9ae786838a3e29 144,149
+docs/evaluations/F02-events-2026-12-22-76c82c1e142a.md
+  s_4b03d542a535b0::t_c317dffb9e5c86 1-42
+src/app/api/organizer/events/[eventId]/cancel/route.ts
+  s_b371ce0d7221aa::t_43d10f96d9e172 1,5-18
+  s_c07121fcead4ac::t_7fe064034d18fd 2-4
+src/lib/errors.ts
+  s_b371ce0d7221aa::t_ef42777c1a00cc 3-13,15,17-18,20
+  s_b371ce0d7221aa::t_00e3c4f6886e70 14,16,19
+  s_b371ce0d7221aa::t_610f2963e58081 1-2
+docs/features/F04-partner-api/spec.md
+  s_b371ce0d7221aa::t_1a5e028c8b2a1f 1-8,10-19
+  s_d088dcbfc6a131::t_ba40d563539e30 9
+src/app/api/events/[eventId]/route.ts
+  s_b371ce0d7221aa::t_02c0ae9551b114 1,4-18
+  s_c07121fcead4ac::t_7b758e8f6738f1 2-3
+playwright.config.ts
+  s_b371ce0d7221aa::t_7d0e13463a6097 1-14,16-20
+  s_c07121fcead4ac::t_e4893fe363339c 15
+docs/features/F05-operations/contract.md
+  s_b371ce0d7221aa::t_900f330872e41f 1-15
+src/modules/partner-api/partner-api.service.ts
+  s_b371ce0d7221aa::t_251abb9d0f1396 1,5-11,21-26,30-35
+  s_c07121fcead4ac::t_f11b1b8aabdf7e 2-4
+  s_b371ce0d7221aa::t_a528fc054b1b07 12-20
+  s_b371ce0d7221aa::t_30a1604d15b76a 27-29
+docs/evaluations/F02-events-2026-12-22-49c1aa4d5deb.md
+  s_7d4ffd7162db12::t_aed5b4db8c4a16 1-26
+docs/evaluations/F01-identity-2026-12-22-b00d72ee6228.md
+  s_4b03d542a535b0::t_6746c24482f6a4 1-41
+docs/evaluations/F03-ticketing-2026-12-22-49c1aa4d5deb.md
+  s_7d4ffd7162db12::t_a9f0b53da4e2c7 1-19,21-26
+  s_7d4ffd7162db12::t_4a863a73f24341 20
+docs/evaluations/F05-operations-2026-12-22-be99faab1aeb.md
+  s_d088dcbfc6a131::t_719efd4bfa07ab 1-7,9-40
+  s_d088dcbfc6a131::t_a313ba122dccbf 8
+docs/evaluations/F01-identity-2026-12-22-49c1aa4d5deb.md
+  s_7d4ffd7162db12::t_002501d89b7b2d 1-26
+docs/features/F02-events/plan.md
+  s_b371ce0d7221aa::t_63b3ec064b3a47 1-26
+tests/unit/partner-operations.test.ts
+  s_b371ce0d7221aa::t_ecabd5b2907b16 1-79
+docs/evaluations/F01-identity-2026-12-22-1c323b62de38.md
+  s_7d4ffd7162db12::t_e57c8d371646b2 1-26
+src/app/api/organizer/events/[eventId]/metrics/route.ts
+  s_c07121fcead4ac::t_83db23fcbd2350 2-4
+  s_b371ce0d7221aa::t_976a025e986053 1,5-19
+docs/evaluations/F01-identity-2026-12-22-0f26c1dc6793.md
+  s_4b03d542a535b0::t_aa0871f12ae360 1-44
+package-lock.json
+  s_b371ce0d7221aa::t_ecaad131508f42 1-7091
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5995920e152ce0b4e113fea296ae986bce46ce22",
+  "prompts": {},
+  "sessions": {
+    "s_4b03d542a535b0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4fd1ae7b-629d-4af3-b72e-f0d963a70d90",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    },
+    "s_7d4ffd7162db12": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a9d38ca3-3e6f-4e3e-b248-c8bf0c046570",
+        "model": "unknown"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    },
+    "s_8aa2d7f651e00c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44120e2a-af57-464a-bd17-3eceaadc2e1c",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    },
+    "s_b371ce0d7221aa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69583dcf-0e9a-4119-b58b-6a9699e8961f",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    },
+    "s_b76723acbdebef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e73a1e13-5678-4788-a71f-2af0406e729b",
+        "model": "unknown"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    },
+    "s_c07121fcead4ac": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a578a0df-690f-4df1-8037-b8eb646e3149",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    },
+    "s_d088dcbfc6a131": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "be33582e-548f-4fac-8673-9b8c2f4e0ecb",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    },
+    "s_ea4c5cbde645ec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "493932f7-7d25-4db1-bea4-ee5974d33982",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    },
+    "s_f766a625151296": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6aaba6bc-50d1-457e-9905-36d94b15842c",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    }
+  }
+}
