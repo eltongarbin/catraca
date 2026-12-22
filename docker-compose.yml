@@ -1,0 +1,89 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: catraca
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+    ports:
+      - "5432:5432"
+    volumes:
+      - catraca-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    build: .
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+    command: ["npm", "run", "db:migrate"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+      APP_BASE_URL: http://localhost:3000
+      SESSION_SECRET: ${SESSION_SECRET:-local-compose-session-secret-change-me-32-chars}
+      PARTNER_API_KEY: ${PARTNER_API_KEY:-local-demo-partner-key-change-me}
+      CATRACA_ENV: local
+      NODE_ENV: production
+    command: ["sh", "-c", "npm run db:seed && node server.js"]
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    build: .
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+      PARTNER_API_KEY: ${PARTNER_API_KEY:-local-demo-partner-key-change-me}
+      NODE_ENV: production
+    command: ["npm", "run", "worker"]
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  db-test:
+    image: postgres:17-alpine
+    profiles: ["test"]
+    environment:
+      POSTGRES_DB: catraca_test
+      POSTGRES_USER: catraca_test
+      POSTGRES_PASSWORD: catraca_test
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca_test -d catraca_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  test:
+    build:
+      context: .
+      target: test
+    profiles: ["test"]
+    environment:
+      DATABASE_URL: postgres://catraca_test:catraca_test@db-test:5432/catraca_test
+      APP_BASE_URL: http://127.0.0.1:3000
+      SESSION_SECRET: local-test-session-secret-change-me-32-chars
+      PARTNER_API_KEY: local-test-partner-key-change-me
+      NODE_ENV: test
+      CI: "true"
+    command: ["sh", "-c", "npm run test:ci"]
+    depends_on:
+      db-test:
+        condition: service_healthy
+
+volumes:
+  catraca-db:
