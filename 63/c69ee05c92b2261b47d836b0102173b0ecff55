@@ -1,0 +1,23 @@
+docs/state.md
+  s_7bbee834f17fff::t_611f80f1b812b2 9
+  s_7bbee834f17fff::t_2477ea2d263d1c 11
+  s_7bbee834f17fff::t_f547b26eff7147 5-8,10,12-19
+  s_7bbee834f17fff::t_72902b9e947135 50
+  s_7bbee834f17fff::t_40f9df3aa523bf 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "63c69ee05c92b2261b47d836b0102173b0ecff55",
+  "prompts": {},
+  "sessions": {
+    "s_7bbee834f17fff": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32ecfd92-7ca5-46d2-9d49-6a996bb168ea",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    }
+  }
+}
