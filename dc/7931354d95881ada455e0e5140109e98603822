@@ -1,0 +1,49 @@
+docs/features/F01-identity/contract.md
+  s_b76723acbdebef::t_e9b6b49ee7ce56 1-27
+docs/features/F01-identity/plan.md
+  s_b76723acbdebef::t_7029e961fa8010 1-30
+docs/features/F01-identity/spec.md
+  s_b76723acbdebef::t_0575fcabf48ecc 1-33
+src/app/api/auth/login/route.ts
+  s_b76723acbdebef::t_a2e43dd8773e82 1-34
+src/app/api/auth/logout/route.ts
+  s_b76723acbdebef::t_09b9eec8c8e004 1-20
+src/app/api/auth/me/route.ts
+  s_b76723acbdebef::t_c32cbd570160d4 1-13
+src/app/api/auth/register/route.ts
+  s_b76723acbdebef::t_554cd6af0ccbc4 1-34
+src/app/components/shared.tsx
+  s_b76723acbdebef::t_52086b9f031ec7 1-219
+src/app/globals.css
+  s_b76723acbdebef::t_96540112a7452c 1-336
+src/app/layout.tsx
+  s_b76723acbdebef::t_3d803bf93fe06c 1-26
+src/app/login/page.tsx
+  s_b76723acbdebef::t_6b3458e8ef9375 1-67
+src/app/register/page.tsx
+  s_b76723acbdebef::t_91ca46f6484766 1-76
+src/modules/auth/auth.service.ts
+  s_b76723acbdebef::t_3f8c2717824102 1-141
+src/modules/auth/security.ts
+  s_b76723acbdebef::t_dea89010b5b555 1-63
+src/modules/auth/validation.ts
+  s_b76723acbdebef::t_f4f739f801ec44 1-13
+tests/unit/auth-security.test.ts
+  s_b76723acbdebef::t_2a3f6ecf165cc6 1-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dc7931354d95881ada455e0e5140109e98603822",
+  "prompts": {},
+  "sessions": {
+    "s_b76723acbdebef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e73a1e13-5678-4788-a71f-2af0406e729b",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    }
+  }
+}
