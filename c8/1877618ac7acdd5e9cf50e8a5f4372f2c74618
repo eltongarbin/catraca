@@ -1,0 +1,21 @@
+docs/state.md
+  s_b76723acbdebef::t_f96db0952e06e6 76-83
+README.md
+  s_b76723acbdebef::t_55b3da10cd32ac 111,113-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c81877618ac7acdd5e9cf50e8a5f4372f2c74618",
+  "prompts": {},
+  "sessions": {
+    "s_b76723acbdebef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e73a1e13-5678-4788-a71f-2af0406e729b",
+        "model": "unknown"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    }
+  }
+}
