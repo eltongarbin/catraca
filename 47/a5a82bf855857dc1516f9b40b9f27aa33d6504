@@ -1,0 +1,31 @@
+docs/features/F04-partner-api/contract.md
+  s_b76723acbdebef::t_78bae3973a4b60 1-23
+docs/features/F04-partner-api/plan.md
+  s_b76723acbdebef::t_7698970c5ad3ba 1-25
+docs/features/F04-partner-api/spec.md
+  s_b76723acbdebef::t_7e3787cf25d45d 1-19
+src/app/api/partner/events/[eventId]/purchases/route.ts
+  s_b76723acbdebef::t_b67bc5124f6e33 1-37
+src/app/api/partner/events/route.ts
+  s_b76723acbdebef::t_7fede970d12115 1-14
+src/app/api/partner/tickets/[ticketId]/route.ts
+  s_b76723acbdebef::t_e6e53a2aacea18 1-20
+src/modules/partner-api/partner-api.service.ts
+  s_b76723acbdebef::t_8486f02d4d6c58 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "47a5a82bf855857dc1516f9b40b9f27aa33d6504",
+  "prompts": {},
+  "sessions": {
+    "s_b76723acbdebef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e73a1e13-5678-4788-a71f-2af0406e729b",
+        "model": "unknown"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    }
+  }
+}
