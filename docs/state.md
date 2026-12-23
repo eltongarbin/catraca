@@ -2,9 +2,21 @@
 
 Atualizado em 2026-12-22.
 
-- Checkout local: branch `feature/wave-0-foundation`; base `ac40206`; nenhum remote configurado.
-- Push/publicação e criação de repositório remoto ficam a cargo do usuário.
-- Wave 0 e fluxos F01–F05: implementação local disponível neste checkout.
+## Situação de publicação atual
+
+- Repositório `eltongarbin/catraca` no GitHub: público, com `main` como branch padrão. A observação foi feita pela página pública; o GitHub CLI não estava autenticado, portanto acesso de escrita não foi verificado.
+- `origin/main` está em `5995920e152ce0b4e113fea296ae986bce46ce22` (verificado em 2026-12-22). O snapshot completo do produto já está em `main`.
+- Branches de feature F01–F05 e `feature/integration-public-release` foram publicadas; consulte a [lista de branches no GitHub](https://github.com/eltongarbin/catraca/branches/all). A branch Wave 0 permanece somente local.
+- Nenhum PR de wave foi criado; portanto, ainda não existem URLs de PR para registrar. A base segura para abrir F01 contra o `main` atual continua sem resolução.
+- Este resumo atual substitui a nota estática de entrega local em `docs/PRD.md`, que descreve o snapshot anterior à publicação.
+
+## Snapshot local inicial da avaliação
+
+Os itens abaixo registram o estado local antes da publicação das branches, não o status remoto atual:
+
+- Checkout local naquele momento: branch `feature/wave-0-foundation`; base `ac40206`; nenhum remote configurado.
+- Push/publicação e criação de repositório remoto ainda ficavam a cargo do usuário naquele ponto do histórico.
+- Wave 0 e fluxos F01–F05: implementação local disponível naquele checkout.
 - Registro histórico: suites locais e gate Docker completo passaram em 2026-12-21. Esse resultado é histórico e não representa execução da avaliação atual.
 - Gates desta alteração (2026-12-22): `npm run lint`, `npm run typecheck`, `npm run test:unit` (8 aprovados, 0 falhas) e gate Docker completo `docker compose --progress quiet --env-file /dev/null run --build --rm test` passaram. O gate Docker também aprovou 4 testes de integração, as duas rodadas de aceitação concorrente e 1 teste E2E.
 - Aviso não bloqueante observado nos unitários: Node emitiu aviso de depreciação de `module.register()`.
@@ -18,7 +30,7 @@ Atualizado em 2026-12-22.
   - `docs/evaluations/F05-operations-2026-12-22-49c1aa4d5deb.md` — snapshot `49c1aa4d5deb`; SHA-256 `585210e92317240e3a32ad14d6caa1eea1a4b6b2177723009f49d7cfea76c506`
   - `docs/evaluations/F01-identity-2026-12-22-1c323b62de38.md` — snapshot `1c323b62de38`; SHA-256 `8c6055576777b5edf9238d115ead0009500b4548ec609efc70fa5a48f7258d0d`
 - Snapshot de implementação: `49c1aa4d5deb35ddf7a76cfe68c0164e44fa2ddd8108d4987ceab9c98ae0c0ac` (66 caminhos de entrada, ordenados por bytes UTF-8; SHA-256 de `caminho + NUL + conteúdo + NUL`). É um digest de conteúdo do worktree em 2026-12-22, não o SHA do commit-base `ac40206`. Foram excluídos `scripts/verify-evaluations.ts`, `docs/state.md` e `docs/evaluations/` por serem artefatos da avaliação.
-- PRs/GitHub: nenhum remoto ou PR está configurado/criado neste ambiente.
+- Registro histórico daquele snapshot: ainda não havia remote configurado nem PR criado. O estado posterior está resumido em [Situação de publicação atual](#situação-de-publicação-atual).
 
 ## Acompanhamento F01 — bloqueio do seed em produção (2026-12-22)
 
@@ -35,7 +47,7 @@ Atualizado em 2026-12-22.
 - Gates locais: `npm run lint`, `npm run typecheck` e `npm run test:unit` passaram (9 unitários aprovados). Gate Docker isolado completo passou com migração, build, seed, 10 testes de integração, duas rodadas concorrentes (cada uma: 5 compras aceitas e 25 `sold_out`) e 2 testes E2E.
 - Fluxo da stack de produto, em projeto Compose isolado e porta PostgreSQL alternativa: startup, migração, seed, health check, restart, nova checagem de health e teardown passaram; recursos temporários do projeto foram removidos. O serviço preexistente na porta 5432 não foi alterado.
 - Build Docker: `buildx` indisponível acionou fallback não bloqueante ao builder clássico; gate concluiu com sucesso. A mensagem de ajuste do `tsconfig.json` ocorreu dentro do container.
-- Entrega permanece somente local por decisão explícita: nenhum remote, repositório remoto, push ou PR criado/configurado.
+- No fechamento deste checklist — anterior à publicação de branches registrada depois — a entrega ainda permanecia local por decisão explícita: nenhum remote, repositório remoto, push ou PR havia sido criado/configurado naquele ponto.
 - `docs/evaluations/F05-operations-2026-12-22-be99faab1aeb.md` — snapshot `be99faab1aeb`; SHA-256 `b4b0aeda03bd273bbd4c5805162675815cf5ea95c90efbc67126b8ed58415120`
 - Pós-indexação: `npm run evaluations:verify` passou, validando 7 relatórios indexados e seus hashes SHA-256; `git diff --check` e `git diff --cached --check` passaram. Aviso Node de depreciação `module.register()` foi não bloqueante.
 
