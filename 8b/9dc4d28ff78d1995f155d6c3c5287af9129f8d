@@ -1,0 +1,19 @@
+README.md
+  s_b76723acbdebef::t_18b2882098d6c9 10-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8b9dc4d28ff78d1995f155d6c3c5287af9129f8d",
+  "prompts": {},
+  "sessions": {
+    "s_b76723acbdebef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e73a1e13-5678-4788-a71f-2af0406e729b",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    }
+  }
+}
