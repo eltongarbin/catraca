@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { lstat, readdir, readFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveSnapshotInputPath } from "./evaluation-snapshot-inputs.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const evaluationsDirectory = join(root, "docs", "evaluations");
@@ -145,8 +146,12 @@ async function verifySnapshotManifest(
   const hash = createHash("sha256");
   try {
     for (const inputPath of inputs) {
+      const sourcePath = resolveSnapshotInputPath(inputPath, reportPath, expectedDigest);
+      if (!isSafeSnapshotInput(sourcePath)) {
+        throw new Error("resolved snapshot input is unsafe");
+      }
       hash.update(inputPath, "utf8").update("\0");
-      hash.update(await readSnapshotInput(inputPath)).update("\0");
+      hash.update(await readSnapshotInput(sourcePath)).update("\0");
     }
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
