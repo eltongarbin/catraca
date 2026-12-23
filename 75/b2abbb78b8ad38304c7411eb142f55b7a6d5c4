@@ -1,0 +1,41 @@
+docs/features/F03-ticketing/contract.md
+  s_b76723acbdebef::t_553e7a2e4a403d 1-21
+docs/features/F03-ticketing/plan.md
+  s_b76723acbdebef::t_c4374f6646cc47 1-28
+docs/features/F03-ticketing/spec.md
+  s_b76723acbdebef::t_fd5931404f99f4 1-24
+src/app/api/events/[eventId]/purchases/route.ts
+  s_b76723acbdebef::t_a6f914de936423 1-40
+src/app/api/me/tickets/route.ts
+  s_b76723acbdebef::t_710c06b162b5c9 1-14
+src/app/my-tickets/page.tsx
+  s_b76723acbdebef::t_617687a7ef9165 1-95
+src/modules/payments/worker.ts
+  s_b76723acbdebef::t_4a7bd705129261 1-116
+src/modules/tickets/cancellation.service.ts
+  s_b76723acbdebef::t_26912b4f199367 1-67
+src/modules/tickets/purchase.service.ts
+  s_b76723acbdebef::t_b59f0465459903 1-126
+src/modules/tickets/tickets.service.ts
+  s_b76723acbdebef::t_cb12d785003eb9 1-102
+src/modules/tickets/validation.ts
+  s_b76723acbdebef::t_a688a6798b3970 1-10
+tests/unit/ticketing.test.ts
+  s_b76723acbdebef::t_cd362fd3951003 1-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "75b2abbb78b8ad38304c7411eb142f55b7a6d5c4",
+  "prompts": {},
+  "sessions": {
+    "s_b76723acbdebef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e73a1e13-5678-4788-a71f-2af0406e729b",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    }
+  }
+}
