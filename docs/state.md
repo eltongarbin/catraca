@@ -4,11 +4,22 @@ Atualizado em 2026-12-22.
 
 ## Situação de publicação atual
 
-- Repositório `eltongarbin/catraca` no GitHub: público, com `main` como branch padrão. A observação foi feita pela página pública; o GitHub CLI não estava autenticado, portanto acesso de escrita não foi verificado.
-- `origin/main` está em `5995920e152ce0b4e113fea296ae986bce46ce22` (verificado em 2026-12-22). O snapshot completo do produto já está em `main`.
-- Branches de feature F01–F05 e `feature/integration-public-release` foram publicadas; consulte a [lista de branches no GitHub](https://github.com/eltongarbin/catraca/branches/all). A branch Wave 0 permanece somente local.
-- Nenhum PR de wave foi criado; portanto, ainda não existem URLs de PR para registrar. A base segura para abrir F01 contra o `main` atual continua sem resolução.
-- Este resumo atual substitui a nota estática de entrega local em `docs/PRD.md`, que descreve o snapshot anterior à publicação.
+- Repositório `eltongarbin/catraca` no GitHub: público, com `main` como branch padrão. Em 2026-12-22, `origin/main` foi verificado no commit `63c69ee05c92b2261b47d836b0102173b0ecff55`; o snapshot completo do produto já está em `main`.
+- A autenticação do GitHub CLI e o acesso de escrita foram confirmados pela publicação dos refs e pela criação dos PRs abaixo.
+- Branches remotas de revisão publicadas: `review/wave0` e `review/f01`–`review/f05`; consulte a [lista de branches no GitHub](https://github.com/eltongarbin/catraca/branches/all).
+- PRs retrospectivos, abertos em 2026-12-22 para revisão/visibilidade — não são uma rota de integração e **não devem ser mesclados em `main`**:
+
+| PR | Feature | Base → head |
+|---|---|---|
+| [#1 — F01: identidade e sessão segura](https://github.com/eltongarbin/catraca/pull/1) | F01 | `review/wave0` → `review/f01` |
+| [#2 — F02: eventos e gestão](https://github.com/eltongarbin/catraca/pull/2) | F02 | `review/f01` → `review/f02` |
+| [#3 — F03: compras, tickets e pagamentos simulados](https://github.com/eltongarbin/catraca/pull/3) | F03 | `review/f02` → `review/f03` |
+| [#4 — F04: API de parceiros](https://github.com/eltongarbin/catraca/pull/4) | F04 | `review/f03` → `review/f04` |
+| [#5 — F05: operações, métricas e check-in](https://github.com/eltongarbin/catraca/pull/5) | F05 | `review/f03` → `review/f05` |
+
+- Os cinco PRs continuam abertos; nenhum foi mesclado. A sequência de revisão segue as dependências F01 → F02 → F03 → F04/F05, com F04 e F05 paralelas.
+- Na árvore combinada usada para validar a publicação retrospectiva, `npm run evaluations:verify` (13 relatórios), `npm run lint`, `npm run typecheck` e `npm run test:unit` (9 aprovados, 0 falhas) passaram. O gate Docker ficou bloqueado no daemon ao ler o blob da imagem `postgres:17-alpine` (`input/output error`), antes da execução dos testes; esse resultado não indica falha dos testes do projeto.
+- A afirmação de entrega sem remote/PR na seção de rastreabilidade de `docs/PRD.md` descreve o snapshot local anterior. O estado corrente está registrado aqui; o PRD foi preservado como input dos manifestos de avaliação append-only.
 
 ## Snapshot local inicial da avaliação
 
