@@ -1,0 +1,61 @@
+docs/evaluations/F05-operations-2026-12-22-1aee91c21fbe.md
+  s_b76723acbdebef::t_bb7cca5e1be999 1-40
+docs/evaluations/F05-operations-2026-12-22-49c1aa4d5deb.md
+  s_b76723acbdebef::t_bb7cca5e1be999 1-24
+tests/integration/platform.test.ts
+  s_b76723acbdebef::t_bb7cca5e1be999 1-1311
+docs/state.md
+  s_b76723acbdebef::t_bb7cca5e1be999 1-75
+tests/helpers/test-fixtures.ts
+  s_b76723acbdebef::t_bb7cca5e1be999 1-146
+docs/evaluations/F01-identity-2026-12-22-49c1aa4d5deb.md
+  s_b76723acbdebef::t_bb7cca5e1be999 1-26
+docs/evaluations/F05-operations-2026-12-22-be99faab1aeb.md
+  s_b76723acbdebef::t_bb7cca5e1be999 1-40
+scripts/acceptance.ts
+  s_b76723acbdebef::t_bb7cca5e1be999 1-56
+docs/evaluations/F03-ticketing-2026-12-22-49c1aa4d5deb.md
+  s_b76723acbdebef::t_bb7cca5e1be999 1-26
+docs/evaluations/F02-events-2026-12-22-49c1aa4d5deb.md
+  s_b76723acbdebef::t_bb7cca5e1be999 1-26
+docs/evaluations/F01-identity-2026-12-22-1c323b62de38.md
+  s_b76723acbdebef::t_bb7cca5e1be999 1-26
+docs/evaluations/F01-identity-2026-12-22-0f26c1dc6793.md
+  s_b76723acbdebef::t_bb7cca5e1be999 1-44
+tests/e2e/purchase.spec.ts
+  s_b76723acbdebef::t_bb7cca5e1be999 1-65
+scripts/seed.ts
+  s_b76723acbdebef::t_bb7cca5e1be999 1-63
+docs/evaluations/F04-partner-api-2026-12-22-74809f008640.md
+  s_b76723acbdebef::t_bb7cca5e1be999 1-42
+scripts/verify-evaluations.ts
+  s_b76723acbdebef::t_bb7cca5e1be999 1-304
+docs/evaluations/F04-partner-api-2026-12-22-49c1aa4d5deb.md
+  s_b76723acbdebef::t_bb7cca5e1be999 1-26
+docs/evaluations/F03-ticketing-2026-12-22-1f54a5c21807.md
+  s_b76723acbdebef::t_bb7cca5e1be999 1-42
+README.md
+  s_b76723acbdebef::t_bb7cca5e1be999 3,5,7-9,11,13,15-17,19-132
+tests/unit/partner-operations.test.ts
+  s_b76723acbdebef::t_bb7cca5e1be999 1-79
+docs/evaluations/F01-identity-2026-12-22-b00d72ee6228.md
+  s_b76723acbdebef::t_bb7cca5e1be999 1-41
+docs/evaluations/F02-events-2026-12-22-76c82c1e142a.md
+  s_b76723acbdebef::t_bb7cca5e1be999 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b84a33aebf87a21caf4bb2171b7d8ce796ebde24",
+  "prompts": {},
+  "sessions": {
+    "s_b76723acbdebef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e73a1e13-5678-4788-a71f-2af0406e729b",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    }
+  }
+}
