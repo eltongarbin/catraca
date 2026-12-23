@@ -1,0 +1,30 @@
+scripts/evaluation-snapshot-inputs.ts
+  s_7bbee834f17fff::t_3f1f4b7a7b0c7e 1-44
+docs/evaluation-snapshots/PRD-before-correction-2026-12-22.txt
+  s_7bbee834f17fff::t_7c97bb01584072 1-82
+docs/state.md
+  s_7bbee834f17fff::t_d88dcaa93ff2c2 22
+scripts/verify-evaluations.ts
+  s_7bbee834f17fff::t_d1fc193a2d9321 5
+  s_7bbee834f17fff::t_7f7aabb287e5b1 149-152,154
+tests/unit/evaluation-snapshot-inputs.test.ts
+  s_7bbee834f17fff::t_057e21d4b94f3e 1-67
+docs/PRD.md
+  s_7bbee834f17fff::t_68eb19c0cf0ee6 78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "21b7207dd2f7a8e19fd046deba4afea1b0997f03",
+  "prompts": {},
+  "sessions": {
+    "s_7bbee834f17fff": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32ecfd92-7ca5-46d2-9d49-6a996bb168ea",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    }
+  }
+}
