@@ -108,9 +108,19 @@ A compra registra ticket pendente e job com decisão simulada e prazo de execuç
 
 As avaliações registram revisão independente read-only, manifestos de inputs e hashes para reproduzir/verificar os snapshots. Isso não cria isolamento técnico nem impede adulteração deliberada conjunta do relatório e do índice; o histórico Git é a trilha de auditoria. Os vereditos são limitados ao escopo de cada contrato e às evidências locais descritas nos relatórios. A auditoria de dependências registrada em `docs/state.md` é inconclusiva: o endpoint configurado respondeu HTTP 400, então não foi declarada aprovada nem conclusiva quanto a vulnerabilidades.
 
-## Waves paralelas e publicação
+## Branches públicas e comparações
 
-Os PRs das waves paralelas ainda não foram criados; seus links serão registrados aqui quando existirem. Não há URLs de PR neste momento. A publicação inicial deste projeto usa a branch `main`; os PRs da wave paralela permanecem uma pendência separada.
+As branches de feature foram publicadas no GitHub. Nenhum PR foi criado; os links Compare abaixo são comparações de branches, não PRs.
+
+| Feature | Branch publicada | Base planejada | Comparação |
+|---|---|---|---|
+| F01 — Identidade e sessão | [feature/F01-identity](https://github.com/eltongarbin/catraca/tree/feature/F01-identity) | `main` após a preparação da Wave 0 | A comparação correta depende de `main` apontar para Wave 0; hoje `main` ainda contém o snapshot completo. |
+| F03 — Ingressos e pagamento simulado | [feature/F03-ticketing](https://github.com/eltongarbin/catraca/tree/feature/F03-ticketing) | `feature/F01-identity` | [Compare F03](https://github.com/eltongarbin/catraca/compare/feature/F01-identity...feature/F03-ticketing) |
+| F02 — Eventos | [feature/F02-events](https://github.com/eltongarbin/catraca/tree/feature/F02-events) | `feature/F03-ticketing` | [Compare F02](https://github.com/eltongarbin/catraca/compare/feature/F03-ticketing...feature/F02-events) |
+| F04 — API de parceiros | [feature/F04-partner-api](https://github.com/eltongarbin/catraca/tree/feature/F04-partner-api) | `feature/F02-events` | [Compare F04](https://github.com/eltongarbin/catraca/compare/feature/F02-events...feature/F04-partner-api) |
+| F05 — Operações | [feature/F05-operations](https://github.com/eltongarbin/catraca/tree/feature/F05-operations) | `feature/F02-events` | [Compare F05](https://github.com/eltongarbin/catraca/compare/feature/F02-events...feature/F05-operations) |
+
+A ordem de integração necessária é F01 → F03 → F02 → F04/F05; F04 e F05 podem seguir em paralelo sobre F02. A branch [`feature/integration-public-release`](https://github.com/eltongarbin/catraca/tree/feature/integration-public-release) preserva o produto completo e os testes/documentação transversais. Como `main` ainda aponta para o snapshot completo, não abra F01 contra `main` antes de resolver a base Wave 0.
 
 ## Gates de validação
 
