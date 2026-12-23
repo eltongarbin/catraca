@@ -1,0 +1,103 @@
+docs/features/F01-identity/contract.md
+  s_b76723acbdebef::t_e9b6b49ee7ce56 1-27
+docs/features/F01-identity/plan.md
+  s_b76723acbdebef::t_7029e961fa8010 1-30
+docs/features/F01-identity/spec.md
+  s_b76723acbdebef::t_0575fcabf48ecc 1-33
+src/app/api/auth/login/route.ts
+  s_b76723acbdebef::t_a2e43dd8773e82 1-34
+src/app/api/auth/logout/route.ts
+  s_b76723acbdebef::t_09b9eec8c8e004 1-20
+src/app/api/auth/me/route.ts
+  s_b76723acbdebef::t_c32cbd570160d4 1-13
+src/app/api/auth/register/route.ts
+  s_b76723acbdebef::t_554cd6af0ccbc4 1-34
+src/app/components/shared.tsx
+  s_b76723acbdebef::t_52086b9f031ec7 1-219
+src/app/globals.css
+  s_b76723acbdebef::t_96540112a7452c 1-336
+src/app/layout.tsx
+  s_b76723acbdebef::t_3d803bf93fe06c 1-26
+src/app/login/page.tsx
+  s_b76723acbdebef::t_6b3458e8ef9375 1-67
+src/app/register/page.tsx
+  s_b76723acbdebef::t_91ca46f6484766 1-76
+src/modules/auth/auth.service.ts
+  s_b76723acbdebef::t_3f8c2717824102 1-141
+src/modules/auth/security.ts
+  s_b76723acbdebef::t_dea89010b5b555 1-63
+src/modules/auth/validation.ts
+  s_b76723acbdebef::t_f4f739f801ec44 1-13
+tests/unit/auth-security.test.ts
+  s_b76723acbdebef::t_2a3f6ecf165cc6 1-73
+docs/features/F02-events/plan.md
+  s_b76723acbdebef::t_8b1c0600c631c4 1-26
+src/app/api/organizer/events/route.ts
+  s_b76723acbdebef::t_538ec8fe3690a7 1-32
+src/app/api/organizer/events/[eventId]/route.ts
+  s_b76723acbdebef::t_a445c654b37d82 1-37
+src/app/api/events/[eventId]/route.ts
+  s_b76723acbdebef::t_760c828d2d67d4 1-18
+src/app/api/events/route.ts
+  s_b76723acbdebef::t_ae7b214ee6a4af 1-11
+docs/features/F02-events/contract.md
+  s_b76723acbdebef::t_994275f04fdaa7 1-23
+src/modules/events/events.service.ts
+  s_b76723acbdebef::t_7f9c937524f22e 1-228
+src/app/organizer/page.tsx
+  s_b76723acbdebef::t_ca0b2fe6263b8b 1-90
+src/app/events/[eventId]/page.tsx
+  s_b76723acbdebef::t_2d33b80b61d88b 1-150
+src/app/components/event-form.tsx
+  s_b76723acbdebef::t_a2d745504b618c 1-108
+docs/features/F02-events/spec.md
+  s_b76723acbdebef::t_8ed042bd149cca 1-23
+src/app/api/organizer/events/[eventId]/publish/route.ts
+  s_b76723acbdebef::t_1b47fa53dcffc6 1-18
+src/app/organizer/events/new/page.tsx
+  s_b76723acbdebef::t_89593f164174e5 1-41
+src/app/page.tsx
+  s_b76723acbdebef::t_44a2e1fd668d9b 1-102
+src/app/api/organizer/events/[eventId]/cancel/route.ts
+  s_b76723acbdebef::t_8e3a650ef49ae9 1-18
+src/modules/tickets/tickets.service.ts
+  s_b76723acbdebef::t_cb12d785003eb9 1-102
+tests/unit/ticketing.test.ts
+  s_b76723acbdebef::t_cd362fd3951003 1-45
+src/app/api/events/[eventId]/purchases/route.ts
+  s_b76723acbdebef::t_a6f914de936423 1-40
+src/modules/tickets/purchase.service.ts
+  s_b76723acbdebef::t_b59f0465459903 1-126
+src/modules/tickets/cancellation.service.ts
+  s_b76723acbdebef::t_26912b4f199367 1-67
+src/modules/payments/worker.ts
+  s_b76723acbdebef::t_4a7bd705129261 1-116
+src/app/my-tickets/page.tsx
+  s_b76723acbdebef::t_617687a7ef9165 1-95
+docs/features/F03-ticketing/contract.md
+  s_b76723acbdebef::t_553e7a2e4a403d 1-21
+src/modules/tickets/validation.ts
+  s_b76723acbdebef::t_a688a6798b3970 1-10
+docs/features/F03-ticketing/spec.md
+  s_b76723acbdebef::t_fd5931404f99f4 1-24
+docs/features/F03-ticketing/plan.md
+  s_b76723acbdebef::t_c4374f6646cc47 1-28
+src/app/api/me/tickets/route.ts
+  s_b76723acbdebef::t_710c06b162b5c9 1-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ebd0fdab46e979d2a0f8e3aed4ea72b77439ff0b",
+  "prompts": {},
+  "sessions": {
+    "s_b76723acbdebef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e73a1e13-5678-4788-a71f-2af0406e729b",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    }
+  }
+}
