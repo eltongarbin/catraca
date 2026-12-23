@@ -75,7 +75,7 @@ graph LR
 | R12 | Painel e preço histórico | **Atendido** | `tests/integration/platform.test.ts`: métricas por status, ocupação, receita/estorno pelo snapshot comprado e compras web/API no inventário compartilhado. |
 | R13 | Isolamento por organizador | **Atendido** | `tests/integration/platform.test.ts`: acesso HTTP de gestão, métricas e check-in isolados por propriedade; o E2E de gestão verifica acesso do organizador dono. |
 
-> Escopo da verificação: R01–R13 foram conferidos no checkout local pelos testes listados e pelos gates registrados em `docs/state.md`. Entrega remota permanece intencionalmente bloqueada pela decisão de trabalhar somente localmente; nenhum remoto ou PR foi configurado.
+> Escopo da verificação: R01–R13 foram conferidos no checkout local pelos testes listados e pelos gates registrados em `docs/state.md`. A ausência de remote ou PR descreve aquele snapshot local anterior, quando a entrega remota permanecia bloqueada por decisão de trabalhar somente localmente. Para o estado atual de publicação, consulte `docs/state.md`.
 
 ## Fora de escopo
 

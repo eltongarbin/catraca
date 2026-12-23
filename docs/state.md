@@ -19,7 +19,7 @@ Atualizado em 2026-12-22.
 
 - Os cinco PRs continuam abertos; nenhum foi mesclado. A sequência de revisão segue as dependências F01 → F02 → F03 → F04/F05, com F04 e F05 paralelas.
 - Na árvore combinada usada para validar a publicação retrospectiva, `npm run evaluations:verify` (13 relatórios), `npm run lint`, `npm run typecheck` e `npm run test:unit` (9 aprovados, 0 falhas) passaram. O gate Docker ficou bloqueado no daemon ao ler o blob da imagem `postgres:17-alpine` (`input/output error`), antes da execução dos testes; esse resultado não indica falha dos testes do projeto.
-- A afirmação de entrega sem remote/PR na seção de rastreabilidade de `docs/PRD.md` descreve o snapshot local anterior. O estado corrente está registrado aqui; o PRD foi preservado como input dos manifestos de avaliação append-only.
+- A afirmação de entrega sem remote/PR na seção de rastreabilidade de `docs/PRD.md` descreve o snapshot local anterior. O estado corrente está registrado aqui. Para preservar os seis manifestos históricos que incluem `docs/PRD.md`, seus bytes pré-correção estão em `docs/evaluation-snapshots/PRD-before-correction-2026-12-22.txt`; `scripts/verify-evaluations.ts` usa essa cópia somente para esses seis relatórios e verifica os demais inputs no checkout. Novas avaliações usam o PRD corrente.
 
 ## Snapshot local inicial da avaliação
 
