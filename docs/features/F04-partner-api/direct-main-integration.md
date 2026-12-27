@@ -7,3 +7,5 @@ Esta branch reconcilia a feature F04 com a entrega publicada em `main`. A API de
 - Codigo da API: `src/modules/partner-api/`
 - Contrato: `contract.md`
 - Cobertura unitária: `tests/unit/partner-operations.test.ts`
+
+A integracao direta foi preparada em paralelo com F05 e deve ser revisada pelo mesmo fluxo de gates da main.
