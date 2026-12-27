@@ -110,7 +110,17 @@ As avaliações registram revisão independente read-only, manifestos de inputs 
 
 ## Waves paralelas e publicação
 
-Os PRs das waves paralelas ainda não foram criados; seus links serão registrados aqui quando existirem. Não há URLs de PR neste momento. A publicação inicial deste projeto usa a branch `main`; os PRs da wave paralela permanecem uma pendência separada.
+Os PRs abaixo são retrospectivos, para revisão e visibilidade do histórico. O snapshot completo do produto já está em `main`; estes PRs não são uma rota de integração e **não devem ser mesclados em `main`**. O empilhamento reflete as dependências do produto: F01 → F02 → F03 → F04/F05, com F04 e F05 em paralelo.
+
+| PR | Feature | Base → head |
+|---|---|---|
+| [#1 — F01: identidade e sessão segura](https://github.com/eltongarbin/catraca/pull/1) | F01 | `review/wave0` → `review/f01` |
+| [#2 — F02: eventos e gestão](https://github.com/eltongarbin/catraca/pull/2) | F02 | `review/f01` → `review/f02` |
+| [#3 — F03: compras, tickets e pagamentos simulados](https://github.com/eltongarbin/catraca/pull/3) | F03 | `review/f02` → `review/f03` |
+| [#4 — F04: API de parceiros](https://github.com/eltongarbin/catraca/pull/4) | F04 | `review/f03` → `review/f04` |
+| [#5 — F05: operações, métricas e check-in](https://github.com/eltongarbin/catraca/pull/5) | F05 | `review/f03` → `review/f05` |
+
+O status atual dos refs, PRs e gates está em [docs/state.md](docs/state.md).
 
 ## Gates de validação
 
