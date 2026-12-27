@@ -85,6 +85,17 @@ Cada compra reserva capacidade dentro de uma transação que bloqueia a linha do
 
 A compra registra ticket pendente e job com decisão simulada e prazo de execução, e responde `202 Accepted` sem aguardar o resultado (R06). O worker Node busca jobs vencidos, processa-os em transação e só atualiza tickets que continuam `pending`. O cartão simulado pode aprovar e confirmar o ticket ou recusar e declinar, liberando a vaga (R08); cancelamento e worker seguem a ordem de locks evento → ticket → job. Nenhum pagamento real é processado.
 
+### Avaliação independente
+
+Cada relatório de feature registra um avaliador separado do implementador, ou limitações da evidência disponível. Os snapshots históricos são verificáveis por manifesto e SHA-256. Esta documentação não afirma isolamento técnico de sessões que não possa ser comprovado pelo histórico; o estado atual da publicação e das avaliações está em [docs/state.md](docs/state.md).
+
+## Regras de entrega
+
+- Este projeto usa um único repositório Git.
+- Os PRs da wave paralela precisam continuar visíveis no GitHub; branches podem ser removidas depois da integração.
+- Os links dos PRs #1–#5 estão na seção [Waves paralelas e publicação](#waves-paralelas-e-publicação).
+- A situação publicada é reconciliada em [docs/state.md](docs/state.md); não considere um relatório verde como substituto do fluxo do avaliador contra a main.
+
 ## Documentação e rastreabilidade
 
 - [PRD](docs/PRD.md) — requisitos, waves e critérios de aceite.
@@ -104,7 +115,7 @@ As avaliações registram revisão independente read-only, manifestos de inputs 
 
 ## Waves paralelas e publicação
 
-Os PRs #1–#5 abaixo são retrospectivos e permanecem abertos para revisão/visibilidade; os diffs examinados são redundantes com o snapshot já em `main`, então não são uma rota segura de integração e **não devem ser mesclados**. O PR #6 foi mesclado em 2026-12-27 (commit `9dd73033e9723e414772243b4d5a05c523536436`) para reconciliar o status de publicação. Esse merge documental não satisfaz o critério de uma wave paralela integrada à `main` por PRs de features: os PRs das features #1–#5 não foram mesclados. O empilhamento de revisão reflete as dependências do produto: F01 → F02 → F03 → F04/F05, com F04 e F05 em paralelo.
+Os PRs #1–#5 abaixo foram mesclados na cadeia de revisão `review/wave0` → `review/f01` → `review/f02` → `review/f03` → `review/f04`/`review/f05`, em 2026-12-23. Eles não têm `main` como base nem estão demonstrados como PRs de features integrados diretamente à `main`; por isso, a publicação atual não satisfaz integralmente o critério do desafio de uma wave paralela integrada à `main` por PRs de features. O snapshot integrado está em `main`, mas não por esses PRs. O PR #6 documentou o status de publicação e foi mesclado em 2026-12-27. O empilhamento de revisão reflete as dependências do produto: F01 → F02 → F03 → F04/F05, com F04 e F05 em paralelo.
 
 | PR | Feature | Base → head |
 |---|---|---|

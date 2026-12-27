@@ -6,7 +6,8 @@ Atualizado em 2026-12-27.
 
 - Repositório `eltongarbin/catraca` no GitHub: público, com `main` como branch padrão. O PR #6 (“docs: reconcile current publication status”) foi mesclado em 2026-12-27 no commit `9dd73033e9723e414772243b4d5a05c523536436` (confirmado via GitHub CLI).
 - Branches remotas de revisão publicadas: `review/wave0` e `review/f01`–`review/f05`; consulte a [lista de branches no GitHub](https://github.com/eltongarbin/catraca/branches/all).
-- PRs retrospectivos #1–#5 continuam abertos. A revisão dos diffs/histórico encontrou as alterações redundantes com o snapshot já integrado em `main`; não mesclar esses PRs como forma de recuperar integração que não ocorreu.
+- Os PRs #1–#5 foram mesclados na cadeia de revisão em 2026-12-23, mas não têm `main` como base: o encadeamento publicado é `review/wave0` → `review/f01` → `review/f02` → `review/f03` → `review/f04`/`review/f05`.
+- Conclusão do desafio: os gates e o produto local passam, mas o requisito de uma wave paralela integrada à `main` por PRs de features não está demonstrado dessa forma. O snapshot 5995920 está em `main`, porém não constitui evidência de integração por esses PRs.
 
 | PR | Feature | Base → head |
 |---|---|---|
@@ -16,9 +17,18 @@ Atualizado em 2026-12-27.
 | [#4 — F04: API de parceiros](https://github.com/eltongarbin/catraca/pull/4) | F04 | `review/f03` → `review/f04` |
 | [#5 — F05: operações, métricas e check-in](https://github.com/eltongarbin/catraca/pull/5) | F05 | `review/f03` → `review/f05` |
 
-- Os PRs de feature #1–#5 não foram mesclados. O merge documental do PR #6 não satisfaz o critério do desafio que exige uma wave paralela integrada por PRs de feature; esse requisito permanece não demonstrado e não pode ser corrigido retroativamente sem evidência verdadeira de integração.
-- Esta sessão está no branch local `docs/publication-status`, baseado no commit `21b7207`; as correções atuais ainda são alterações não commitadas. Não foi feito commit ou push.
-- Verificação do worktree atual: `npm run lint`, `npm run typecheck`, `npm run test:unit` (11 aprovados, 0 falhas; aviso Node de depreciação `module.register()` não bloqueante), `npm run evaluations:verify` (13 relatórios e hashes aprovados), `docker compose --profile test --env-file /dev/null config -q`, `git diff --check` e `docker info --format '{{.ServerVersion}}'` (29.5.2) passaram. O gate `docker compose --progress quiet --env-file /dev/null run --build --rm test` concluiu com exit code 0: verificação dos 13 relatórios, lint, typecheck, 11 unitários, migração 002, build Next.js, seed, 12 testes de integração, duas rodadas de aceite concorrente (5 compras aceitas e 25 `sold_out` em cada) e 2 testes E2E. Avisos não bloqueantes: Node reportou depreciação de `module.register()` nos unitários locais; buildx ausente acionou fallback ao builder clássico; Next.js não encontrou cache de build e ajustou o `tsconfig.json` somente dentro do container.
+### Estado das features
+
+| Feature | Status | Relatório mais recente |
+|---|---|---|
+| F01 — Identidade e sessão | concluída | [F01-identity-2026-12-22-b00d72ee6228.md](evaluations/F01-identity-2026-12-22-b00d72ee6228.md) |
+| F02 — Eventos | concluída | [F02-events-2026-12-22-76c82c1e142a.md](evaluations/F02-events-2026-12-22-76c82c1e142a.md) |
+| F03 — Ingressos e pagamento | concluída | [F03-ticketing-2026-12-22-1f54a5c21807.md](evaluations/F03-ticketing-2026-12-22-1f54a5c21807.md) |
+| F04 — API de parceiros | concluída | [F04-partner-api-2026-12-22-74809f008640.md](evaluations/F04-partner-api-2026-12-22-74809f008640.md) |
+| F05 — Operações | concluída | [F05-operations-2026-12-22-1aee91c21fbe.md](evaluations/F05-operations-2026-12-22-1aee91c21fbe.md) |
+
+- Esta sessão está no branch local `main`; a verificação desta sessão encontrou documentação e estado desatualizados, corrigidos sem alterar código.
+- Verificação do worktree atual: `npm run lint`, `npm run typecheck`, `npm run test:unit` (11 aprovados, 0 falhas; aviso Node de depreciação `module.register()` não bloqueante), `npm run evaluations:verify` (13 relatórios e hashes aprovados), `docker compose --profile test --env-file /dev/null config -q`, `git diff --check` e `docker info --format '{{.ServerVersion}}'` (29.10.2) passaram. O gate `docker compose --progress quiet --env-file /dev/null run --build --rm test` concluiu com exit code 0: verificação dos 13 relatórios, lint, typecheck, 11 unitários, migração 002, build Next.js, seed, 12 testes de integração, duas rodadas de aceite concorrente (5 compras aceitas e 25 `sold_out` em cada) e 2 testes E2E. Avisos não bloqueantes: Node reportou depreciação de `module.register()` nos unitários locais; buildx ausente acionou fallback ao builder clássico; Next.js não encontrou cache de build e ajustou o `tsconfig.json` somente dentro do container.
 - Os seis relatórios da reavaliação de 2026-12-22 e suplemento F01 preservam seus manifestos e hashes históricos; seus inputs agora são verificados contra cópias imutáveis recuperadas do commit `5995920e152ce0b4e113fea296ae986bce46ce22` (o input `docs/PRD.md` reutiliza o arquivo histórico já arquivado). A verificação dos 13 relatórios passou; os vereditos dos relatórios de 2026-12-22 continuam sem avaliar as alterações locais posteriores.
 - A afirmação de entrega sem remote/PR na seção de rastreabilidade de `docs/PRD.md` descreve o snapshot local anterior. O estado corrente de publicação está registrado aqui. O resolver `scripts/evaluation-snapshot-inputs.ts` usa os arquivos históricos somente para os seis pares exatos relatório/digest; relatórios novos e digests diferentes continuam verificando os inputs do checkout atual.
 
