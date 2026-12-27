@@ -115,7 +115,9 @@ As avaliações registram revisão independente read-only, manifestos de inputs 
 
 ## Waves paralelas e publicação
 
-Os PRs #1–#5 abaixo foram mesclados na cadeia de revisão `review/wave0` → `review/f01` → `review/f02` → `review/f03` → `review/f04`/`review/f05`, em 2026-12-23. Eles não têm `main` como base nem estão demonstrados como PRs de features integrados diretamente à `main`; por isso, a publicação atual não satisfaz integralmente o critério do desafio de uma wave paralela integrada à `main` por PRs de features. O snapshot integrado está em `main`, mas não por esses PRs. O PR #6 documentou o status de publicação e foi mesclado em 2026-12-27. O empilhamento de revisão reflete as dependências do produto: F01 → F02 → F03 → F04/F05, com F04 e F05 em paralelo.
+Os PRs #1–#5 abaixo fazem parte da cadeia histórica de revisão `review/wave0` → `review/f01` → `review/f02` → `review/f03` → `review/f04`/`review/f05`, em 2026-12-23, mas não têm `main` como base. A wave de integração atual foi registrada diretamente em `main` pelos PRs [#9 — F04: API de parceiros](https://github.com/eltongarbin/catraca/pull/9) e [#10 — F05: operações](https://github.com/eltongarbin/catraca/pull/10), criados a partir de branches independentes e mesclados em 2026-12-27. O empilhamento histórico reflete as dependências do produto: F01 → F02 → F03 → F04/F05, com F04 e F05 em paralelo.
+
+Os commits visíveis dos dois PRs mostram branches paralelas criadas a partir da mesma `main`, com commits de features anteriores à integração e PRs finais direcionados a `main`. Consulte [docs/state.md](docs/state.md) para o registro da wave direta.
 
 | PR | Feature | Base → head |
 |---|---|---|

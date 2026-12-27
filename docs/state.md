@@ -7,7 +7,8 @@ Atualizado em 2026-12-27.
 - Repositório `eltongarbin/catraca` no GitHub: público, com `main` como branch padrão. O PR #6 (“docs: reconcile current publication status”) foi mesclado em 2026-12-27 no commit `9dd73033e9723e414772243b4d5a05c523536436` (confirmado via GitHub CLI).
 - Branches remotas de revisão publicadas: `review/wave0` e `review/f01`–`review/f05`; consulte a [lista de branches no GitHub](https://github.com/eltongarbin/catraca/branches/all).
 - Os PRs #1–#5 foram mesclados na cadeia de revisão em 2026-12-23, mas não têm `main` como base: o encadeamento publicado é `review/wave0` → `review/f01` → `review/f02` → `review/f03` → `review/f04`/`review/f05`.
-- Conclusão do desafio: os gates e o produto local passam, mas o requisito de uma wave paralela integrada à `main` por PRs de features não está demonstrado dessa forma. O snapshot 5995920 está em `main`, porém não constitui evidência de integração por esses PRs.
+- A wave paralela direta foi registrada pelos PRs [#9 — F04: API de parceiros](https://github.com/eltongarbin/catraca/pull/9) e [#10 — F05: operações](https://github.com/eltongarbin/catraca/pull/10). Ambos foram criados a partir de branches independentes com base em `main`, têm commits separados de integração e foram mesclados em `main` em 2026-12-27.
+- Conclusão do requisito de paralelismo: a entrega agora demonstra uma wave de duas features em branches independentes integrada à `main` por PRs. Os PRs históricos #1–#5 continuam preservados como registros da cadeia de revisão, não como substitutos dessa integração direta.
 
 | PR | Feature | Base → head |
 |---|---|---|
