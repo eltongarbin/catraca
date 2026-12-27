@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { CHECK_IN_MESSAGES } from "../../src/lib/domain.js";
 import { hashApiKey } from "../../src/modules/auth/security.js";
-import { matchesPartnerApiKey } from "../../src/modules/partner-api/partner-api.service.js";
+import { assertPartnerTicketId, matchesPartnerApiKey } from "../../src/modules/partner-api/partner-api.service.js";
+import { DomainError } from "../../src/lib/errors.js";
 import { checkInMessage } from "../../src/modules/operations/operations.service.js";
 import { GET as getPartnerTicket } from "../../src/app/api/partner/tickets/[ticketId]/route.js";
 import { POST as createPartnerPurchase } from "../../src/app/api/partner/events/[eventId]/purchases/route.js";
@@ -14,6 +15,19 @@ test("partner API key verification checks all active hashes without accepting a 
   assert.equal(matchesPartnerApiKey(validKey, hashes), true);
   assert.equal(matchesPartnerApiKey("wrong-unit-test-key", hashes), false);
   assert.equal(matchesPartnerApiKey(validKey, []), false);
+});
+
+test("partner ticket lookup validates canonical UUID route ids", () => {
+  assert.doesNotThrow(() =>
+    assertPartnerTicketId("123e4567-e89b-4123-8a16-426614174000"),
+  );
+  assert.throws(
+    () => assertPartnerTicketId("not-a-uuid"),
+    (error: unknown) =>
+      error instanceof DomainError &&
+      error.code === "ticket_not_found" &&
+      error.status === 404,
+  );
 });
 
 test("partner endpoints return unauthorized before parsing bodies or validating route IDs", async () => {
