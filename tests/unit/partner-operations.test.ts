@@ -77,3 +77,14 @@ test("check-in results follow the required precedence and exact messages", () =>
     );
   }
 });
+
+test("check-in cancellation precedence is independent of ticket state", () => {
+  assert.equal(
+    checkInMessage("cancelled", "pending", false),
+    CHECK_IN_MESSAGES.cancelled,
+  );
+  assert.equal(
+    checkInMessage("cancelled", "confirmed", true),
+    CHECK_IN_MESSAGES.cancelled,
+  );
+});
