@@ -16,13 +16,7 @@ Suba a stack:
 docker compose up --build -d
 ```
 
-O serviço `migrate` aplica as migrações antes de `web` e `worker` iniciarem. O Compose inicia `web` com `NODE_ENV=production`; por proteção, o seed de demonstração é **ignorado** nesse modo. Para criar as contas e a chave locais depois que `web` estiver ativo, execute explicitamente:
-
-```sh
-docker compose exec -e NODE_ENV=development web npm run db:seed
-```
-
-Esse seed é somente para uso local e não cria eventos de exemplo. Entre com uma das contas de organizador, crie e publique um evento para testar a vitrine e as compras.
+O Compose aplica as migrações primeiro e executa um serviço `seed` one-shot local; `web` aguarda o seed concluir e `worker` aguarda a migração. O seed usa `CATRACA_ENV=local` e `NODE_ENV=development`, é idempotente e roda automaticamente antes de `web`; não é necessário executar um passo manual. O serviço `web` mantém `NODE_ENV=production`, e os guards de produção do seed continuam ativos. O seed é somente para uso local e não cria eventos de exemplo. Entre com uma das contas de organizador, crie e publique um evento para testar a vitrine e as compras.
 
 ### Endereços locais
 
@@ -32,7 +26,7 @@ Esse seed é somente para uso local e não cria eventos de exemplo. Entre com um
 
 ### Credenciais locais de demonstração
 
-Disponíveis após executar o seed local acima; nunca use esses valores em ambiente publicado:
+Disponíveis depois que `docker compose up --build -d` concluir o seed local automático; nunca use esses valores em ambiente publicado:
 
 | Papel | E-mail | Senha |
 |---|---|---|
@@ -83,13 +77,13 @@ A criação de compra responde `202 Accepted` e retorna o ticket como `pending`;
 - **PostgreSQL:** centraliza integridade e concorrência com transações, constraints e locks explícitos; valores monetários são centavos inteiros e datas persistidas são `timestamptz` em UTC.
 - **Worker Node separado:** desacopla a decisão simulada de pagamento do request de compra sem introduzir gateway ou serviço externo no MVP.
 
-### Capacidade concorrente (R06)
+### Capacidade concorrente (R07)
 
-Cada compra reserva capacidade dentro de uma transação que bloqueia a linha do evento; tickets `pending` e `confirmed` ocupam vagas. Assim, compras concorrentes não podem confirmar mais tickets que a capacidade disponível. O aceite local executa duas rodadas de 30 compras concorrentes para um evento com capacidade 5; cada rodada registra 5 aceitas e 25 rejeitadas como `sold_out`. Isso é evidência de aceitação local, não um teste de carga em produção.
+Cada compra reserva capacidade dentro de uma transação que bloqueia a linha do evento; tickets `pending` e `confirmed` ocupam vagas. Sem vaga, a compra é recusada como `sold_out` (HTTP 409 na API de parceiros). O aceite local executa duas rodadas de 30 compras concorrentes para um evento com capacidade 5; cada rodada registra 5 aceitas e 25 rejeitadas como `sold_out`. Isso é evidência de aceitação local, não um teste de carga em produção.
 
-### Pagamento simulado assíncrono (R07)
+### Compra pendente e pagamento simulado (R06, R08)
 
-A compra registra ticket pendente e job com decisão simulada e prazo de execução, e responde `202 Accepted` sem aguardar o resultado. O worker Node busca jobs vencidos, processa-os em transação e só atualiza tickets que continuam `pending`; cancelamento e worker seguem a ordem de locks evento → ticket → job. O resultado é aprovação ou recusa simulada; nenhum pagamento real é processado.
+A compra registra ticket pendente e job com decisão simulada e prazo de execução, e responde `202 Accepted` sem aguardar o resultado (R06). O worker Node busca jobs vencidos, processa-os em transação e só atualiza tickets que continuam `pending`. O cartão simulado pode aprovar e confirmar o ticket ou recusar e declinar, liberando a vaga (R08); cancelamento e worker seguem a ordem de locks evento → ticket → job. Nenhum pagamento real é processado.
 
 ## Documentação e rastreabilidade
 
@@ -98,7 +92,7 @@ A compra registra ticket pendente e job com decisão simulada e prazo de execuç
 - [Estado local da implementação](docs/state.md) — resultados datados, limitações e índice dos relatórios de avaliação.
 - [Todos os relatórios de avaliação](docs/evaluations/) — registros históricos sujeitos à política append-only.
 
-| Feature | Especificação | Plano | Contrato | Avaliação da reavaliação atual |
+| Feature | Especificação | Plano | Contrato | Último relatório histórico (snapshot de 2026-12-22) |
 |---|---|---|---|---|
 | F01 — Identidade e sessão | [spec](docs/features/F01-identity/spec.md) | [plano](docs/features/F01-identity/plan.md) | [contrato](docs/features/F01-identity/contract.md) | [relatório](docs/evaluations/F01-identity-2026-12-22-0f26c1dc6793.md); [suplemento da reconciliação](docs/evaluations/F01-identity-2026-12-22-b00d72ee6228.md) |
 | F02 — Eventos | [spec](docs/features/F02-events/spec.md) | [plano](docs/features/F02-events/plan.md) | [contrato](docs/features/F02-events/contract.md) | [relatório](docs/evaluations/F02-events-2026-12-22-76c82c1e142a.md) |
@@ -106,11 +100,11 @@ A compra registra ticket pendente e job com decisão simulada e prazo de execuç
 | F04 — API de parceiros | [spec](docs/features/F04-partner-api/spec.md) | [plano](docs/features/F04-partner-api/plan.md) | [contrato](docs/features/F04-partner-api/contract.md) | [relatório](docs/evaluations/F04-partner-api-2026-12-22-74809f008640.md) |
 | F05 — Operações | [spec](docs/features/F05-operations/spec.md) | [plano](docs/features/F05-operations/plan.md) | [contrato](docs/features/F05-operations/contract.md) | [relatório](docs/evaluations/F05-operations-2026-12-22-1aee91c21fbe.md) |
 
-As avaliações registram revisão independente read-only, manifestos de inputs e hashes para reproduzir/verificar os snapshots. Isso não cria isolamento técnico nem impede adulteração deliberada conjunta do relatório e do índice; o histórico Git é a trilha de auditoria. Os vereditos são limitados ao escopo de cada contrato e às evidências locais descritas nos relatórios. A auditoria de dependências registrada em `docs/state.md` é inconclusiva: o endpoint configurado respondeu HTTP 400, então não foi declarada aprovada nem conclusiva quanto a vulnerabilidades.
+As avaliações registram revisão independente read-only, manifestos de inputs e hashes para reproduzir/verificar os snapshots. Isso não cria isolamento técnico nem impede adulteração deliberada conjunta do relatório e do índice; o histórico Git é a trilha de auditoria. Os vereditos são limitados ao escopo de cada contrato e às evidências locais descritas nos relatórios. Esses arquivos datam de 2026-12-22 e não avaliam as alterações locais atuais de F04/Compose; é necessária nova avaliação após a criação do commit final. A auditoria de dependências registrada em `docs/state.md` é inconclusiva: o endpoint configurado respondeu HTTP 400, então não foi declarada aprovada nem conclusiva quanto a vulnerabilidades.
 
 ## Waves paralelas e publicação
 
-Os PRs abaixo são retrospectivos, para revisão e visibilidade do histórico. O snapshot completo do produto já está em `main`; estes PRs não são uma rota de integração e **não devem ser mesclados em `main`**. O empilhamento reflete as dependências do produto: F01 → F02 → F03 → F04/F05, com F04 e F05 em paralelo.
+Os PRs #1–#5 abaixo são retrospectivos e permanecem abertos para revisão/visibilidade; os diffs examinados são redundantes com o snapshot já em `main`, então não são uma rota segura de integração e **não devem ser mesclados**. O PR #6 foi mesclado em 2026-12-27 (commit `9dd73033e9723e414772243b4d5a05c523536436`) para reconciliar o status de publicação. Esse merge documental não satisfaz o critério de uma wave paralela integrada à `main` por PRs de features: os PRs das features #1–#5 não foram mesclados. O empilhamento de revisão reflete as dependências do produto: F01 → F02 → F03 → F04/F05, com F04 e F05 em paralelo.
 
 | PR | Feature | Base → head |
 |---|---|---|

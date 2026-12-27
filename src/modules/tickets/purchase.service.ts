@@ -3,7 +3,7 @@ import type { PoolClient, QueryResultRow } from "pg";
 import type { PurchaseAccepted } from "@/lib/domain";
 import { withTransaction } from "@/lib/db";
 import { DomainError } from "@/lib/errors";
-import { purchaseInputSchema } from "./validation";
+import { anonymousPurchaseInputSchema, purchaseInputSchema } from "./validation";
 
 interface EventInventoryRow extends QueryResultRow {
   id: string;
@@ -17,15 +17,13 @@ interface TicketInsertRow extends QueryResultRow {
   id: string;
 }
 
-export interface PurchaseRequest {
+export type PurchaseRequest = {
   eventId: string;
-  purchaser: {
-    participantName: string;
-    participantEmail: string;
-    participantId?: string;
-  };
   cardNumber: string;
-}
+  purchaser:
+    | { participantId: string; participantName: string; participantEmail: string }
+    | { participantId?: never; participantName?: never; participantEmail: string };
+};
 
 export interface PaymentDecision {
   approved: boolean;
@@ -44,12 +42,18 @@ export function paymentDecisionForCard(cardNumber: string): PaymentDecision {
 }
 
 export async function purchaseTicket(request: PurchaseRequest): Promise<PurchaseAccepted> {
-  const parsed = purchaseInputSchema.safeParse({
-    participantName: request.purchaser.participantName,
-    participantEmail: request.purchaser.participantEmail,
-    cardNumber: request.cardNumber,
-  });
+  const parsed = request.purchaser.participantId === undefined
+    ? anonymousPurchaseInputSchema.safeParse({
+      participantEmail: request.purchaser.participantEmail,
+      cardNumber: request.cardNumber,
+    })
+    : purchaseInputSchema.safeParse({
+      participantName: request.purchaser.participantName,
+      participantEmail: request.purchaser.participantEmail,
+      cardNumber: request.cardNumber,
+    });
   if (!parsed.success) throw new DomainError("invalid_request", 422);
+  const participantName = "participantName" in parsed.data ? parsed.data.participantName : null;
   if (request.purchaser.participantId && !UUID_PATTERN.test(request.purchaser.participantId)) {
     throw new DomainError("invalid_request", 422);
   }
@@ -93,7 +97,7 @@ export async function purchaseTicket(request: PurchaseRequest): Promise<Purchase
       [
         event.id,
         request.purchaser.participantId ?? null,
-        parsed.data.participantName,
+        participantName,
         parsed.data.participantEmail,
         ticketCode,
         Number(event.price_cents),

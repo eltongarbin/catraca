@@ -7,4 +7,9 @@ export const purchaseInputSchema = z.object({
   cardNumber: cardNumberSchema,
 }).strict();
 
+export const anonymousPurchaseInputSchema = z.object({
+  participantEmail: emailSchema,
+  cardNumber: cardNumberSchema,
+}).strict();
+
 export type ValidatedPurchaseInput = z.infer<typeof purchaseInputSchema>;

@@ -13,3 +13,12 @@
 ## Autorização e HTTP
 
 Sem sessão: 401; papel incorreto: 403; evento alheio/inexistente: 404. O painel nunca aceita organizerId informado pelo cliente como autoridade; usa o principal autenticado. Operações de check-in exigem organizer dono do evento. Resultados funcionais são apresentados sem incluir segredos ou dados do cartão.
+
+## Mapeamento de critérios do PRD
+
+| Critério | Itens verificáveis neste contrato |
+|---|---|
+| F05 | Mensagens/precedência, unicidade, status inalterado, métricas e autorização acima; `tests/integration/platform.test.ts` cobre esses cenários e o isolamento por propriedade. |
+| CF06 (F01 → F05) | Autenticação e papel precedem operações; principal da sessão determina o organizador e `organizerId` do cliente não é autoridade. |
+| CF07 (F02 → F05) | Check-in retorna “Evento cancelado” depois de validar evento/ticket; painel reporta disponibilidade zero para evento cancelado. |
+| CF08 (F03 → F05) | Occupied soma `pending + confirmed`; métricas separam check-ins, status, receita e estorno com preço snapshot; check-in não altera status. |

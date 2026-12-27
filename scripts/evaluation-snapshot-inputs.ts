@@ -1,4 +1,4 @@
-const historicalPrdSnapshots = new Map<string, string>([
+const historicalSnapshotDigests = new Map<string, string>([
   [
     "docs/evaluations/F01-identity-2026-12-22-0f26c1dc6793.md",
     "0f26c1dc6793f0de62b98238e0a868508be3c50b998c541a8ccf5210c81587c4",
@@ -25,6 +25,7 @@ const historicalPrdSnapshots = new Map<string, string>([
   ],
 ]);
 
+export const archivedSnapshotRoot = "docs/evaluation-snapshots/2026-12-22";
 export const archivedPrdSnapshotPath =
   "docs/evaluation-snapshots/PRD-before-correction-2026-12-22.txt";
 
@@ -33,11 +34,9 @@ export function resolveSnapshotInputPath(
   reportPath: string,
   expectedDigest: string,
 ): string {
-  if (
-    inputPath === "docs/PRD.md" &&
-    historicalPrdSnapshots.get(reportPath) === expectedDigest
-  ) {
-    return archivedPrdSnapshotPath;
+  if (historicalSnapshotDigests.get(reportPath) === expectedDigest) {
+    if (inputPath === "docs/PRD.md") return archivedPrdSnapshotPath;
+    return `${archivedSnapshotRoot}/${inputPath}`;
   }
 
   return inputPath;

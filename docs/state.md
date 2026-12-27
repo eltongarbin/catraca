@@ -1,13 +1,12 @@
 # Estado da implementação
 
-Atualizado em 2026-12-22.
+Atualizado em 2026-12-27.
 
 ## Situação de publicação atual
 
-- Repositório `eltongarbin/catraca` no GitHub: público, com `main` como branch padrão. Em 2026-12-22, `origin/main` foi verificado no commit `63c69ee05c92b2261b47d836b0102173b0ecff55`; o snapshot completo do produto já está em `main`.
-- A autenticação do GitHub CLI e o acesso de escrita foram confirmados pela publicação dos refs e pela criação dos PRs abaixo.
+- Repositório `eltongarbin/catraca` no GitHub: público, com `main` como branch padrão. O PR #6 (“docs: reconcile current publication status”) foi mesclado em 2026-12-27 no commit `9dd73033e9723e414772243b4d5a05c523536436` (confirmado via GitHub CLI).
 - Branches remotas de revisão publicadas: `review/wave0` e `review/f01`–`review/f05`; consulte a [lista de branches no GitHub](https://github.com/eltongarbin/catraca/branches/all).
-- PRs retrospectivos, abertos em 2026-12-22 para revisão/visibilidade — não são uma rota de integração e **não devem ser mesclados em `main`**:
+- PRs retrospectivos #1–#5 continuam abertos. A revisão dos diffs/histórico encontrou as alterações redundantes com o snapshot já integrado em `main`; não mesclar esses PRs como forma de recuperar integração que não ocorreu.
 
 | PR | Feature | Base → head |
 |---|---|---|
@@ -17,9 +16,11 @@ Atualizado em 2026-12-22.
 | [#4 — F04: API de parceiros](https://github.com/eltongarbin/catraca/pull/4) | F04 | `review/f03` → `review/f04` |
 | [#5 — F05: operações, métricas e check-in](https://github.com/eltongarbin/catraca/pull/5) | F05 | `review/f03` → `review/f05` |
 
-- Os cinco PRs continuam abertos; nenhum foi mesclado. A sequência de revisão segue as dependências F01 → F02 → F03 → F04/F05, com F04 e F05 paralelas.
-- Na árvore combinada usada para validar a publicação retrospectiva, `npm run evaluations:verify` (13 relatórios), `npm run lint`, `npm run typecheck` e `npm run test:unit` (9 aprovados, 0 falhas) passaram. O gate Docker ficou bloqueado no daemon ao ler o blob da imagem `postgres:17-alpine` (`input/output error`), antes da execução dos testes; esse resultado não indica falha dos testes do projeto.
-- A afirmação de entrega sem remote/PR na seção de rastreabilidade de `docs/PRD.md` descreve o snapshot local anterior. O estado corrente está registrado aqui. Para preservar os seis manifestos históricos que incluem `docs/PRD.md`, seus bytes pré-correção estão em `docs/evaluation-snapshots/PRD-before-correction-2026-12-22.txt`; `scripts/verify-evaluations.ts` usa essa cópia somente para esses seis relatórios e verifica os demais inputs no checkout. Novas avaliações usam o PRD corrente.
+- Os PRs de feature #1–#5 não foram mesclados. O merge documental do PR #6 não satisfaz o critério do desafio que exige uma wave paralela integrada por PRs de feature; esse requisito permanece não demonstrado e não pode ser corrigido retroativamente sem evidência verdadeira de integração.
+- Esta sessão está no branch local `docs/publication-status`, baseado no commit `21b7207`; as correções atuais ainda são alterações não commitadas. Não foi feito commit ou push.
+- Verificação do worktree atual: `npm run lint`, `npm run typecheck`, `npm run test:unit` (11 aprovados, 0 falhas; aviso Node de depreciação `module.register()` não bloqueante), `npm run evaluations:verify` (13 relatórios e hashes aprovados), `docker compose --profile test --env-file /dev/null config -q`, `git diff --check` e `docker info --format '{{.ServerVersion}}'` (29.5.2) passaram. O gate `docker compose --progress quiet --env-file /dev/null run --build --rm test` concluiu com exit code 0: verificação dos 13 relatórios, lint, typecheck, 11 unitários, migração 002, build Next.js, seed, 12 testes de integração, duas rodadas de aceite concorrente (5 compras aceitas e 25 `sold_out` em cada) e 2 testes E2E. Avisos não bloqueantes: Node reportou depreciação de `module.register()` nos unitários locais; buildx ausente acionou fallback ao builder clássico; Next.js não encontrou cache de build e ajustou o `tsconfig.json` somente dentro do container.
+- Os seis relatórios da reavaliação de 2026-12-22 e suplemento F01 preservam seus manifestos e hashes históricos; seus inputs agora são verificados contra cópias imutáveis recuperadas do commit `5995920e152ce0b4e113fea296ae986bce46ce22` (o input `docs/PRD.md` reutiliza o arquivo histórico já arquivado). A verificação dos 13 relatórios passou; os vereditos dos relatórios de 2026-12-22 continuam sem avaliar as alterações locais posteriores.
+- A afirmação de entrega sem remote/PR na seção de rastreabilidade de `docs/PRD.md` descreve o snapshot local anterior. O estado corrente de publicação está registrado aqui. O resolver `scripts/evaluation-snapshot-inputs.ts` usa os arquivos históricos somente para os seis pares exatos relatório/digest; relatórios novos e digests diferentes continuam verificando os inputs do checkout atual.
 
 ## Snapshot local inicial da avaliação
 
