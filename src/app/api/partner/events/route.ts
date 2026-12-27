@@ -7,7 +7,7 @@ export async function GET(request: Request): Promise<NextResponse> {
   try {
     await requirePartnerApiKey(request.headers.get("X-Api-Key"));
     const events = await listPartnerEvents();
-    return NextResponse.json({ events });
+    return NextResponse.json(events);
   } catch (error) {
     return errorResponse(error);
   }

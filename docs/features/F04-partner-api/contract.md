@@ -2,22 +2,32 @@
 
 ## Autenticação comum
 
-Header obrigatório `X-Api-Key`; SHA-256 do valor é comparado ao hash ativo em `partner_api_keys`. Ausente/inválido: HTTP 401 `{"error":"unauthorized"}`. A validação precede leitura do body, validação de rota ou consulta de recursos protegidos.
+As três rotas exigem `X-Api-Key`. A aplicação compara o SHA-256 da chave apresentada com os hashes ativos em `partner_api_keys`; chave ausente ou inválida responde HTTP 401 `{"error":"unauthorized"}`. A autenticação ocorre antes de interpretar o corpo, validar IDs de rota ou consultar recursos protegidos. Não registrar chave, PAN, corpo integral da compra, hashes ou stack trace.
 
 ## Endpoints
 
 ### `GET /api/partner/events`
 
-200 `{"events":[...]}`; somente eventos publicados, futuros e com `available > 0` (rascunhos, cancelados e esgotados são omitidos). `available` é a capacidade menos tickets `pending + confirmed`. Campos públicos mínimos: `id`, `name`, `startsAt`, `venue`, `available` e `priceCents`.
+Responde HTTP 200 com um array JSON na raiz (sem envelope). Inclui somente eventos publicados, futuros, não cancelados e com vagas restantes. Cada item contém exatamente `id`, `name`, `startsAt`, `priceCents` e `availableSeats`. `availableSeats` é lotação menos tickets `pending` e `confirmed`; tickets recusados, cancelados ou estornados não ocupam vaga.
 
 ### `POST /api/partner/events/{eventId}/purchases`
 
-Body estrito: `{"participantName":"...","participantEmail":"...","cardNumber":"0000000000000001"}`. Campo PAN é somente entrada efêmera. Em sucesso HTTP 202 `{"ticketId":"...","status":"pending","ticketCode":"...","priceCents":1234}`. Erros, nesta ordem depois da autenticação: body inválido → 422 `{"error":"invalid_request"}`; evento ausente, não publicado, passado ou cancelado → 404 `{"error":"event_not_available"}`; sem vagas → 409 `{"error":"sold_out"}`.
+O header `Content-Type` deve indicar `application/json` (parâmetros como `charset=utf-8` são aceitos); caso contrário, após autenticar a API key e antes de interpretar o corpo, responde HTTP 415 `{"error":"unsupported_media_type"}`. O body é estrito e contém somente `buyerEmail` (e-mail válido) e `cardNumber` (16 dígitos). O PAN existe apenas durante a requisição para decidir o resultado simulado; não é persistido ou registrado. Compras de parceiro mantêm `participant_id` e `participant_name` nulos e preservam o e-mail do comprador, sem criar participante fictício.
+
+Sucesso: HTTP 202 com exatamente `ticketId`, `code` e `status`; o status inicial é `pending`. Depois da autenticação e da validação do Content-Type, a precedência é: body inválido (incluindo JSON malformado, campo extra, campo ausente, e-mail inválido ou cartão inválido) → HTTP 422 `{"error":"invalid_request"}`; evento inexistente, em rascunho, cancelado ou indisponível → HTTP 404 `{"error":"event_not_available"}`; falta de vaga → HTTP 409 `{"error":"sold_out"}`.
 
 ### `GET /api/partner/tickets/{ticketId}`
 
-200 com `ticketId`, `eventId`, `status`, `ticketCode`, `priceCents`, `createdAt`; ticket desconhecido → 404 `{"error":"ticket_not_found"}`. Outros erros não expõem PAN, chave, hashes ou stack.
+Consulta ticket de qualquer canal de venda e responde HTTP 200 com exatamente `ticketId`, `code`, `eventId`, `status` e `checkedIn`. `checkedIn` é booleano derivado da existência de `checked_in_at`; check-in não altera o status. Ticket inexistente ou ID inválido responde HTTP 404 `{"error":"ticket_not_found"}`.
 
-## Invariantes
+## Invariantes e dependências
 
-Uma compra usa o mesmo serviço e transação de web: bloqueio de evento, inventário `pending + confirmed`, preço congelado, código único e job assíncrono. `X-Api-Key` autentica o consumidor de API; não substitui validação do estado do evento.
+Uma compra usa `purchaseTicket`, o mesmo serviço transacional da web: bloqueia a linha do evento, verifica o inventário comum (`pending + confirmed`), congela o preço, gera código único e enfileira a decisão do pagamento simulado para o worker. Tickets de parceiro participam da lotação, painel, check-in e cancelamento como os demais tickets. A compra parceira não cria conta e não aparece em “Meus ingressos”. A API key autentica o consumidor, mas não substitui validação do estado do evento.
+
+## Mapeamento de critérios do PRD
+
+| Critério | Itens verificáveis neste contrato |
+|---|---|
+| F04 | Endpoints e respostas nas seções acima; erros, precedência de autenticação e invariantes compartilhadas; `tests/integration/platform.test.ts` cobre projeções, persistência anônima, worker, check-in, cancelamento e inventário compartilhado. |
+| CF04 (F02 → F04) | `GET /api/partner/events` restringe resultados a eventos publicados, futuros e com vaga e deriva disponibilidade de `pending + confirmed`. |
+| CF05 (F03 → F04) | Compra usa `purchaseTicket` e inventário/ticket/job compartilhados, sem participante fictício; consulta separa `checkedIn` do status; a projeção da API não muda os formatos web. |

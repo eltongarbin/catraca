@@ -21,3 +21,12 @@ Rotas de gestão autenticadas sob `/api/organizer/events` (incluindo detalhe/edi
 ## Corrida e invariantes
 
 Compra, atualização de capacidade e cancelamento adquirem `SELECT ... FOR UPDATE` no evento. Cancelamento e worker seguem ordem evento → ticket; cancelamento atualiza tickets pendentes/confirmados e jobs dentro da mesma transação. Eventos cancelados não aceitam compra ou publicação.
+
+## Mapeamento de critérios do PRD
+
+| Critério | Itens verificáveis neste contrato |
+|---|---|
+| F02 | Estado/dados, validações, rotas de gestão, disponibilidade e corrida acima; `tests/integration/platform.test.ts` cobre validação, publicação, propriedade, capacidade e cancelamento. |
+| CF01 (F01 → F02) | Rotas de gestão exigem sessão/role e filtram pelo `organizerId` autenticado; evento alheio/inexistente retorna 404. |
+| CF03 (F02 → F03) | Compra, edição de capacidade e cancelamento serializam pelo lock do evento; evento indisponível não aceita compra; cancelamento e worker usam ordem evento → ticket. |
+| CF07 (F02 → F05) | `cancelOwnedEvent` coordena as transições terminais de tickets; evento cancelado não vende e as operações de F05/painel refletem a disponibilidade zero. |

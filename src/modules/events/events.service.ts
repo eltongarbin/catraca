@@ -130,8 +130,7 @@ interface PartnerEventRow extends QueryResultRow {
   id: string;
   name: string;
   starts_at: Date | string;
-  venue: string;
-  available: number | string;
+  available_seats: number | string;
   price_cents: number | string;
 }
 
@@ -139,15 +138,14 @@ export interface PartnerEventSummary {
   id: string;
   name: string;
   startsAt: string;
-  venue: string;
-  available: number;
   priceCents: number;
+  availableSeats: number;
 }
 
 export async function listPartnerEvents(): Promise<PartnerEventSummary[]> {
   const result = await query<PartnerEventRow>(
-    `SELECT e.id, e.name, e.starts_at, e.venue, e.price_cents,
-            GREATEST(e.capacity - COALESCE(t.occupied, 0), 0)::int AS available
+    `SELECT e.id, e.name, e.starts_at, e.price_cents,
+            GREATEST(e.capacity - COALESCE(t.occupied, 0), 0)::int AS available_seats
      FROM events e
      LEFT JOIN (
        SELECT event_id, count(*)::int AS occupied
@@ -163,9 +161,8 @@ export async function listPartnerEvents(): Promise<PartnerEventSummary[]> {
     id: row.id,
     name: row.name,
     startsAt: new Date(row.starts_at).toISOString(),
-    venue: row.venue,
-    available: Number(row.available),
     priceCents: Number(row.price_cents),
+    availableSeats: Number(row.available_seats),
   }));
 }
 

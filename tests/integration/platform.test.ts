@@ -47,12 +47,22 @@ after(async () => {
 
 function makeRequest(
   url: string,
-  options: { method?: string; token?: string; apiKey?: string; body?: unknown } = {},
+  options: {
+    method?: string;
+    token?: string;
+    apiKey?: string;
+    contentType?: string;
+    body?: unknown;
+  } = {},
 ): NextRequest {
   const headers = new Headers();
   if (options.token) headers.set("cookie", `${SESSION_COOKIE_NAME}=${options.token}`);
   if (options.apiKey) headers.set("X-Api-Key", options.apiKey);
-  if (options.body !== undefined) headers.set("content-type", "application/json");
+  if (options.body !== undefined) {
+    headers.set("content-type", options.contentType ?? "application/json");
+  } else if (options.contentType) {
+    headers.set("content-type", options.contentType);
+  }
   return new NextRequest(url, {
     method: options.method ?? "GET",
     headers,
@@ -92,10 +102,14 @@ async function createPartnerApiKey(): Promise<{ id: string; value: string }> {
 
 const execFileAsync = promisify(execFile);
 
-function makeMalformedPartnerRequest(url: string, apiKey: string): NextRequest {
+function makeMalformedPartnerRequest(
+  url: string,
+  apiKey: string,
+  contentType = "application/json",
+): NextRequest {
   return new NextRequest(url, {
     method: "POST",
-    headers: { "X-Api-Key": apiKey, "content-type": "application/json" },
+    headers: { "X-Api-Key": apiKey, "content-type": contentType },
     body: "{",
   });
 }
@@ -672,24 +686,29 @@ test("partner HTTP flow shares inventory with web and exposes only the ticket pr
       apiKey: apiKey.value,
     }));
     assert.equal(listResponse.status, 200);
-    const list = await listResponse.json() as { events: Array<Record<string, unknown>> };
-    const eventSummary = list.events.find((entry) => entry.id === event.id);
+    const events = await listResponse.json() as Array<Record<string, unknown>>;
+    assert.ok(Array.isArray(events), "partner event list is a JSON array at the root");
+    const eventSummary = events.find((entry) => entry.id === event.id);
     assert.ok(eventSummary);
     assert.deepEqual(Object.keys(eventSummary).sort(), [
-      "id", "name", "startsAt", "venue", "available", "priceCents",
+      "id", "name", "startsAt", "priceCents", "availableSeats",
     ].sort());
-    assert.equal(eventSummary.available, 2, "pending occupies a slot while declined releases one");
+    assert.equal(eventSummary.availableSeats, 2, "pending occupies a slot while declined releases one");
     assert.equal(eventSummary.priceCents, 4_400);
-    assert.equal(list.events.some((entry) => entry.id === soldOut.id), false,
+    assert.equal(events.some((entry) => entry.id === soldOut.id), false,
       "sold-out events are excluded from partner listings");
     assert.ok(releasedDeclined.id);
 
     const badKeyAndMalformedRequest = await partnerPurchaseRoute(
-      makeMalformedPartnerRequest("http://localhost/api/partner/events/not-a-uuid/purchases", "invalid-key"),
+      makeMalformedPartnerRequest(
+        "http://localhost/api/partner/events/not-a-uuid/purchases",
+        "invalid-key",
+        "text/plain",
+      ),
       { params: Promise.resolve({ eventId: "not-a-uuid" }) },
     );
     assert.equal(badKeyAndMalformedRequest.status, 401,
-      "API-key validation precedes both JSON parsing and route-ID validation");
+      "API-key validation precedes content-type, JSON parsing and route-ID validation");
 
     const invalidBody = await partnerPurchaseRoute(
       makeMalformedPartnerRequest(`http://localhost/api/partner/events/${event.id}/purchases`, apiKey.value),
@@ -697,6 +716,67 @@ test("partner HTTP flow shares inventory with web and exposes only the ticket pr
     );
     assert.equal(invalidBody.status, 422);
     assert.deepEqual(await invalidBody.json(), { error: "invalid_request" });
+
+    const ticketCountBeforeWrongContentType = await query<{ count: string }>(
+      "SELECT count(*)::text AS count FROM tickets WHERE event_id = $1",
+      [event.id],
+    );
+    const wrongContentType = await partnerPurchaseRoute(
+      makeRequest(`http://localhost/api/partner/events/${event.id}/purchases`, {
+        method: "POST",
+        apiKey: apiKey.value,
+        contentType: "text/plain",
+        body: {
+          buyerEmail: "wrong-content-type@example.invalid",
+          cardNumber: "4111111111110001",
+        },
+      }),
+      { params: Promise.resolve({ eventId: event.id }) },
+    );
+    assert.equal(wrongContentType.status, 415);
+    assert.deepEqual(await wrongContentType.json(), { error: "unsupported_media_type" });
+    const ticketCountAfterWrongContentType = await query<{ count: string }>(
+      "SELECT count(*)::text AS count FROM tickets WHERE event_id = $1",
+      [event.id],
+    );
+    assert.equal(
+      ticketCountAfterWrongContentType.rows[0]?.count,
+      ticketCountBeforeWrongContentType.rows[0]?.count,
+      "a request with unsupported content type must not create a ticket",
+    );
+
+    const extraPartnerField = await partnerPurchaseRoute(
+      makeRequest(`http://localhost/api/partner/events/${event.id}/purchases`, {
+        method: "POST",
+        apiKey: apiKey.value,
+        body: {
+          buyerEmail: "partner-buyer@example.invalid",
+          cardNumber: "4111111111110001",
+          participantName: "Not part of the partner contract",
+        },
+      }),
+      { params: Promise.resolve({ eventId: event.id }) },
+    );
+    assert.equal(extraPartnerField.status, 422, "the partner purchase body rejects fields outside its contract");
+    assert.deepEqual(await extraPartnerField.json(), { error: "invalid_request" });
+
+    const invalidPartnerBodies: Array<{ description: string; body: Record<string, string> }> = [
+      { description: "missing buyer email", body: { cardNumber: "4111111111110001" } },
+      { description: "malformed buyer email", body: { buyerEmail: "not-an-email", cardNumber: "4111111111110001" } },
+      { description: "card number is not 16 digits", body: { buyerEmail: "buyer@example.invalid", cardNumber: "411111111111001" } },
+    ];
+    for (const invalid of invalidPartnerBodies) {
+      const response = await partnerPurchaseRoute(
+        makeRequest(`http://localhost/api/partner/events/${event.id}/purchases`, {
+          method: "POST",
+          apiKey: apiKey.value,
+          body: invalid.body,
+        }),
+        { params: Promise.resolve({ eventId: event.id }) },
+      );
+      assert.equal(response.status, 422, invalid.description);
+      assert.deepEqual(await response.json(), { error: "invalid_request" });
+    }
 
     const draftEvent = await createEvent(fixture.organizer.id, eventBody("Partner draft unavailable", 2));
     fixture.trackEvent(draftEvent.id);
@@ -712,8 +792,7 @@ test("partner HTTP flow shares inventory with web and exposes only the ticket pr
           method: "POST",
           apiKey: apiKey.value,
           body: {
-            participantName: "Compra indisponível",
-            participantEmail: "unavailable-buyer@example.invalid",
+            buyerEmail: "unavailable-buyer@example.invalid",
             cardNumber: "4111111111110001",
           },
         }),
@@ -727,9 +806,9 @@ test("partner HTTP flow shares inventory with web and exposes only the ticket pr
       makeRequest(`http://localhost/api/partner/events/${event.id}/purchases`, {
         method: "POST",
         apiKey: apiKey.value,
+        contentType: "application/json; charset=utf-8",
         body: {
-          participantName: "Compra por API",
-          participantEmail: "partner-buyer@example.invalid",
+          buyerEmail: "partner-buyer@example.invalid",
           cardNumber: "4111111111110001",
         },
       }),
@@ -737,12 +816,12 @@ test("partner HTTP flow shares inventory with web and exposes only the ticket pr
     );
     assert.equal(partnerPurchaseResponse.status, 202);
     const partnerPurchase = await partnerPurchaseResponse.json() as {
-      ticketId: string; ticketCode: string; status: string; priceCents: number;
+      ticketId: string; code: string; status: string;
     };
+    assert.deepEqual(Object.keys(partnerPurchase).sort(), ["ticketId", "code", "status"].sort());
     assert.equal(partnerPurchase.status, "pending");
-    assert.equal(partnerPurchase.priceCents, 4_400);
     assert.ok(partnerPurchase.ticketId);
-    assert.ok(partnerPurchase.ticketCode);
+    assert.ok(partnerPurchase.code);
     const persistedPartnerPurchase = await query<{
       ticket: Record<string, unknown>;
       job: Record<string, unknown>;
@@ -755,6 +834,17 @@ test("partner HTTP flow shares inventory with web and exposes only the ticket pr
     assert.equal(persistedPartnerPurchase.rows.length, 1);
     assert.equal(JSON.stringify(persistedPartnerPurchase.rows[0]).includes("4111111111110001"), false,
       "the full card number must not appear in persisted partner ticket or payment job fields");
+    const anonymousPartnerTicket = await query<{
+      participant_id: string | null;
+      participant_name: string | null;
+      participant_email: string;
+    }>(
+      `SELECT participant_id, participant_name, participant_email FROM tickets WHERE id = $1`,
+      [partnerPurchase.ticketId],
+    );
+    assert.equal(anonymousPartnerTicket.rows[0]?.participant_id, null);
+    assert.equal(anonymousPartnerTicket.rows[0]?.participant_name, null);
+    assert.equal(anonymousPartnerTicket.rows[0]?.participant_email, "partner-buyer@example.invalid");
 
     const webToken = await loginActor(fixture.participant);
     const webPurchaseResponse = await purchaseRoute(
@@ -771,7 +861,7 @@ test("partner HTTP flow shares inventory with web and exposes only the ticket pr
       ticketId: string; ticketCode: string; status: string; priceCents: number;
     };
     assert.equal(webPurchase.priceCents, 4_400);
-    assert.notEqual(webPurchase.ticketCode, partnerPurchase.ticketCode,
+    assert.notEqual(webPurchase.ticketCode, partnerPurchase.code,
       "ticket codes are unique across purchase channels");
 
     const overflowPurchase = await partnerPurchaseRoute(
@@ -779,8 +869,7 @@ test("partner HTTP flow shares inventory with web and exposes only the ticket pr
         method: "POST",
         apiKey: apiKey.value,
         body: {
-          participantName: "Sem vaga",
-          participantEmail: "sold-out@example.invalid",
+          buyerEmail: "sold-out@example.invalid",
           cardNumber: "4111111111110001",
         },
       }),
@@ -801,9 +890,10 @@ test("partner HTTP flow shares inventory with web and exposes only the ticket pr
     assert.equal(partnerTicketBeforeWorker.status, 200);
     const projectedTicket = await partnerTicketBeforeWorker.json() as Record<string, unknown>;
     assert.deepEqual(Object.keys(projectedTicket).sort(), [
-      "ticketId", "eventId", "status", "ticketCode", "priceCents", "createdAt",
+      "ticketId", "code", "eventId", "status", "checkedIn",
     ].sort());
     assert.equal(projectedTicket.status, "pending");
+    assert.equal(projectedTicket.checkedIn, false);
 
     const missingTicketId = randomUUID();
     const missingPartnerTicket = await getPartnerTicketRoute(
@@ -845,10 +935,10 @@ test("partner HTTP flow shares inventory with web and exposes only the ticket pr
       { params: Promise.resolve({ ticketId: partnerPurchase.ticketId }) },
     );
     assert.equal(partnerTicketAfterWorker.status, 200);
-    const updatedTicket = await partnerTicketAfterWorker.json() as { status: string; priceCents: number };
+    const updatedTicket = await partnerTicketAfterWorker.json() as { status: string; checkedIn: boolean };
     assert.equal(updatedTicket.status, "confirmed");
-    assert.equal(updatedTicket.priceCents, 4_400,
-      "worker updates the same ticket while preserving the purchase price snapshot");
+    assert.equal(updatedTicket.checkedIn, false,
+      "worker updates status without changing the check-in projection");
 
     const organizerToken = await loginActor(fixture.organizer);
     const partnerMetricsResponse = await organizerMetricsRoute(
@@ -868,7 +958,7 @@ test("partner HTTP flow shares inventory with web and exposes only the ticket pr
       makeRequest(`http://localhost/api/organizer/events/${event.id}/check-in`, {
         method: "POST",
         token: organizerToken,
-        body: { ticketCode: partnerPurchase.ticketCode },
+        body: { ticketCode: partnerPurchase.code },
       }),
       { params: Promise.resolve({ eventId: event.id }) },
     );
@@ -887,7 +977,10 @@ test("partner HTTP flow shares inventory with web and exposes only the ticket pr
       { params: Promise.resolve({ ticketId: partnerPurchase.ticketId }) },
     );
     assert.equal(partnerTicketAfterCancel.status, 200);
-    assert.equal((await partnerTicketAfterCancel.json() as { status: string }).status, "refunded");
+    const cancelledPartnerTicket = await partnerTicketAfterCancel.json() as { status: string; checkedIn: boolean };
+    assert.equal(cancelledPartnerTicket.status, "refunded");
+    assert.equal(cancelledPartnerTicket.checkedIn, true,
+      "check-in remains a separate fact while cancellation changes ticket status");
     assert.ok(occupiedPending.id);
   } finally {
     await query("DELETE FROM partner_api_keys WHERE id = $1", [apiKey.id]);

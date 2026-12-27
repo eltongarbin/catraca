@@ -33,17 +33,15 @@ interface PartnerTicketRow extends QueryResultRow {
   event_id: string;
   ticket_code: string;
   status: TicketStatus;
-  price_cents: number;
-  created_at: Date | string;
+  checked_in_at: Date | string | null;
 }
 
 export interface PartnerTicketDetails {
   ticketId: string;
+  code: string;
   eventId: string;
   status: TicketStatus;
-  ticketCode: string;
-  priceCents: number;
-  createdAt: string;
+  checkedIn: boolean;
 }
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -84,7 +82,7 @@ export async function listParticipantTickets(participantId: string): Promise<Par
 export async function getPartnerTicket(ticketId: string): Promise<PartnerTicketDetails> {
   if (!UUID_PATTERN.test(ticketId)) throw new DomainError("ticket_not_found", 404);
   const result = await query<PartnerTicketRow>(
-    `SELECT id, event_id, ticket_code, status, price_cents, created_at
+    `SELECT id, event_id, ticket_code, status, checked_in_at
      FROM tickets
      WHERE id = $1`,
     [ticketId],
@@ -93,10 +91,9 @@ export async function getPartnerTicket(ticketId: string): Promise<PartnerTicketD
   if (!ticket) throw new DomainError("ticket_not_found", 404);
   return {
     ticketId: ticket.id,
+    code: ticket.ticket_code,
     eventId: ticket.event_id,
     status: ticket.status,
-    ticketCode: ticket.ticket_code,
-    priceCents: Number(ticket.price_cents),
-    createdAt: new Date(ticket.created_at).toISOString(),
+    checkedIn: ticket.checked_in_at !== null,
   };
 }

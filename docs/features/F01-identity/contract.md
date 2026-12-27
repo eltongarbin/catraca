@@ -25,3 +25,9 @@ Cookie `catraca_session`, token aleatório de 32 bytes codificado em base64url; 
 ## Seed
 
 Dois organizadores (`organizador1@catraca.local`, `organizador2@catraca.local`), um participante (`participante@catraca.local`) e chave local de parceiro. Configuração vem de ambiente; defaults somente para uso local. Seed idempotente não retorna nem imprime credenciais e não remove outros dados.
+
+## Mapeamento de critérios do PRD
+
+| Critério | Itens verificáveis neste contrato |
+|---|---|
+| F01 | Seed, endpoints HTTP, segurança de sessão e autorização acima são verificáveis por `tests/unit/auth-security.test.ts` e pelos cenários de registro/login/logout/roles em `tests/integration/platform.test.ts`. |
