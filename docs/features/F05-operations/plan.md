@@ -23,4 +23,4 @@ Lint/typecheck/unit; testes PostgreSQL com concorrência de check-in; E2E com or
 ## Riscos
 
 - Duplo acesso sob concorrência: restrição UNIQUE(ticket_id) e tratamento de conflito.
-- Receita incorreta após alteração de preço/refund: usar `tickets.price_cents` e separar bruto/estorno/líquido.
+- Receita incorreta após alteração de preço/refund: usar `tickets.price_cents` e somar apenas tickets confirmed; estornados são contados separadamente.

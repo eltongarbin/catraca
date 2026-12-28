@@ -255,12 +255,12 @@ function ManageEventContent({ eventId }: { eventId: string }) {
         {!metrics && !metricsError ? <LoadingState label="Carregando métricas…" /> : metrics && (
           <>
             <div className="metrics-grid">
-              <article className="metric-card"><span className="metric-label">Ingressos ocupados</span><strong className="metric-value">{metrics.occupied} / {metrics.capacity}</strong></article>
+              <article className="metric-card"><span className="metric-label">Confirmados</span><strong className="metric-value">{metrics.byStatus.confirmed}</strong></article>
+              <article className="metric-card"><span className="metric-label">Pendentes</span><strong className="metric-value">{metrics.byStatus.pending}</strong></article>
+              <article className="metric-card"><span className="metric-label">Check-ins</span><strong className="metric-value">{metrics.checkIns}</strong></article>
               <article className="metric-card"><span className="metric-label">Vagas disponíveis</span><strong className="metric-value">{metrics.available}</strong></article>
-              <article className="metric-card"><span className="metric-label">Entradas validadas</span><strong className="metric-value">{metrics.checkIns}</strong></article>
-              <article className="metric-card"><span className="metric-label">Receita bruta</span><strong className="metric-value">{formatMoney(metrics.grossRevenueCents)}</strong></article>
-              <article className="metric-card"><span className="metric-label">Estornos</span><strong className="metric-value">{formatMoney(metrics.refundsCents)}</strong></article>
-              <article className="metric-card"><span className="metric-label">Receita líquida</span><strong className="metric-value">{formatMoney(metrics.netRevenueCents)}</strong></article>
+              <article className="metric-card"><span className="metric-label">Receita</span><strong className="metric-value">{formatMoney(metrics.grossRevenueCents)}</strong></article>
+              <article className="metric-card"><span className="metric-label">Estornados</span><strong className="metric-value">{metrics.byStatus.refunded}</strong></article>
             </div>
             <div className="status-table-wrap">
               <table className="status-table">

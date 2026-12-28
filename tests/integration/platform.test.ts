@@ -695,8 +695,9 @@ test("partner HTTP flow shares inventory with web and exposes only the ticket pr
     ].sort());
     assert.equal(eventSummary.availableSeats, 2, "pending occupies a slot while declined releases one");
     assert.equal(eventSummary.priceCents, 4_400);
-    assert.equal(events.some((entry) => entry.id === soldOut.id), false,
-      "sold-out events are excluded from partner listings");
+    const soldOutSummary = events.find((entry) => entry.id === soldOut.id);
+    assert.ok(soldOutSummary, "sold-out published events remain in partner listings");
+    assert.equal(soldOutSummary.availableSeats, 0);
     assert.ok(releasedDeclined.id);
 
     const badKeyAndMalformedRequest = await partnerPurchaseRoute(
@@ -1313,7 +1314,7 @@ test("organizer metrics include every ticket state and check-in messages match t
       pending: 1, confirmed: 2, declined: 1, cancelled: 1, refunded: 1,
     });
     assert.equal(metrics.checkIns, 0);
-    assert.equal(metrics.grossRevenueCents, 10_500, "gross includes confirmed and refunded snapshots");
+    assert.equal(metrics.grossRevenueCents, 8_000, "revenue includes only confirmed ticket snapshots");
     assert.equal(metrics.refundsCents, 2_500);
     assert.equal(metrics.netRevenueCents, 8_000);
 

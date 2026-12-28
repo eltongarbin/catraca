@@ -13,7 +13,7 @@ Permitir que o organizador responsável valide a entrada de tickets de seu event
 
 ## Painel
 
-Por evento próprio: contagem pending, confirmed, declined, cancelled, refunded, check-ins; ocupação pending+confirmed; vagas `max(capacity - occupied, 0)` (zero se cancelado); valor bruto comprado (confirmed+refunded pelo preço congelado), estornos (refunded pelo preço congelado) e receita líquida (bruto - estornos). Compras via API e web devem aparecer na mesma fonte. Escopo é sempre evento de propriedade do organizador.
+Por evento próprio: contagem pending, confirmed, declined, cancelled, refunded, check-ins; ocupação pending+confirmed; vagas `max(capacity - occupied, 0)` (zero se cancelado); receita igual à soma dos tickets confirmed pelo preço congelado. Estornados são apresentados pela contagem refunded; não são somados à receita. Compras via API e web devem aparecer na mesma fonte. Escopo é sempre evento de propriedade do organizador.
 
 ## Requisitos e aceite
 

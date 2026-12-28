@@ -154,7 +154,6 @@ export async function listPartnerEvents(): Promise<PartnerEventSummary[]> {
        GROUP BY event_id
      ) t ON t.event_id = e.id
      WHERE e.status = 'published' AND e.starts_at > now()
-       AND e.capacity > COALESCE(t.occupied, 0)
      ORDER BY e.starts_at ASC`,
   );
   return result.rows.map((row) => ({

@@ -124,7 +124,7 @@ export async function getEventMetrics(
               count(*) FILTER (WHERE status = 'declined')::text AS declined,
               count(*) FILTER (WHERE status = 'cancelled')::text AS cancelled,
               count(*) FILTER (WHERE status = 'refunded')::text AS refunded,
-              COALESCE(sum(price_cents) FILTER (WHERE status IN ('confirmed', 'refunded')), 0)::text AS gross_revenue_cents,
+              COALESCE(sum(price_cents) FILTER (WHERE status = 'confirmed'), 0)::text AS gross_revenue_cents,
               COALESCE(sum(price_cents) FILTER (WHERE status = 'refunded'), 0)::text AS refunds_cents
        FROM tickets
        GROUP BY event_id
@@ -172,6 +172,6 @@ export async function getEventMetrics(
     checkIns: Number(row.check_ins),
     grossRevenueCents,
     refundsCents,
-    netRevenueCents: grossRevenueCents - refundsCents,
+    netRevenueCents: grossRevenueCents,
   };
 }

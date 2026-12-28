@@ -6,7 +6,7 @@ Expor consulta de eventos e tickets e iniciar compra de ingresso para clientes s
 
 ## Rotas
 
-- `GET /api/partner/events`: responde array JSON na raiz, com eventos publicados, futuros e com vaga; cada item contém `id`, `name`, `startsAt`, `priceCents` e `availableSeats`. A disponibilidade é capacidade menos tickets `pending + confirmed`.
+- `GET /api/partner/events`: responde array JSON na raiz, com eventos publicados e futuros, inclusive esgotados com `availableSeats: 0`; cada item contém `id`, `name`, `startsAt`, `priceCents` e `availableSeats`. A disponibilidade é capacidade menos tickets `pending + confirmed`, limitada a zero.
 - `POST /api/partner/events/{eventId}/purchases`: aceita body estrito `{ buyerEmail, cardNumber }`; cria ticket pendente e usa inventário compartilhado. A compra não fica vinculada a participante.
 - `GET /api/partner/tickets/{ticketId}`: consulta ticket de qualquer canal e retorna `ticketId`, `code`, `eventId`, `status` e `checkedIn`; check-in é dado separado do status.
 

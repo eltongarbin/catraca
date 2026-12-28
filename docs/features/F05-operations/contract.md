@@ -8,7 +8,7 @@
 
 ## Painel
 
-`getEventMetrics(organizerId, eventId)` só retorna evento próprio. Retorna capacidade, occupied (`pending + confirmed`), available (não negativa e zero para cancelado), contagem por status, check-ins, gross revenue (`confirmed + refunded` × snapshot), refunds (`refunded` × snapshot), net revenue (`gross - refunds`), tudo em centavos inteiros.
+`getEventMetrics(organizerId, eventId)` só retorna evento próprio. Retorna capacidade, occupied (`pending + confirmed`), available (não negativa e zero para cancelado), contagem por status, check-ins e receita (`confirmed` × snapshot). Estornados são apresentados pela contagem `byStatus.refunded`, não como receita; os campos históricos de estorno em centavos podem ser preservados, mas não são somados à receita nem subtraídos dela.
 
 ## Autorização e HTTP
 

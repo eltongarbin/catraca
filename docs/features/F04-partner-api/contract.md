@@ -8,7 +8,7 @@ As três rotas exigem `X-Api-Key`. A aplicação compara o SHA-256 da chave apre
 
 ### `GET /api/partner/events`
 
-Responde HTTP 200 com um array JSON na raiz (sem envelope). Inclui somente eventos publicados, futuros, não cancelados e com vagas restantes. Cada item contém exatamente `id`, `name`, `startsAt`, `priceCents` e `availableSeats`. `availableSeats` é lotação menos tickets `pending` e `confirmed`; tickets recusados, cancelados ou estornados não ocupam vaga.
+Responde HTTP 200 com um array JSON na raiz (sem envelope). Inclui eventos publicados, futuros e não cancelados, inclusive esgotados com `availableSeats: 0`. Cada item contém exatamente `id`, `name`, `startsAt`, `priceCents` e `availableSeats`. `availableSeats` é lotação menos tickets `pending` e `confirmed`, limitada a zero; tickets recusados, cancelados ou estornados não ocupam vaga.
 
 ### `POST /api/partner/events/{eventId}/purchases`
 
@@ -29,5 +29,5 @@ Uma compra usa `purchaseTicket`, o mesmo serviço transacional da web: bloqueia 
 | Critério | Itens verificáveis neste contrato |
 |---|---|
 | F04 | Endpoints e respostas nas seções acima; erros, precedência de autenticação e invariantes compartilhadas; `tests/integration/platform.test.ts` cobre projeções, persistência anônima, worker, check-in, cancelamento e inventário compartilhado. |
-| CF04 (F02 → F04) | `GET /api/partner/events` restringe resultados a eventos publicados, futuros e com vaga e deriva disponibilidade de `pending + confirmed`. |
+| CF04 (F02 → F04) | `GET /api/partner/events` inclui eventos publicados e futuros, inclusive esgotados com `availableSeats: 0`, e deriva disponibilidade de `pending + confirmed`. |
 | CF05 (F03 → F04) | Compra usa `purchaseTicket` e inventário/ticket/job compartilhados, sem participante fictício; consulta separa `checkedIn` do status; a projeção da API não muda os formatos web. |
